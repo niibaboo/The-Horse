@@ -104223,8 +104223,9 @@
     "horse": "Rias Angel(IRE)",
     "detail": "win prob 21%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-11-28T16:47:40"
   },
   {
     "id": "Recent Form::277386::301630",
@@ -104237,8 +104238,9 @@
     "horse": "Moyanna Castle(IRE)",
     "detail": "form 92",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-11-28T16:47:40"
   },
   {
     "id": "Each-Way::277386::303142",
@@ -104251,9 +104253,10 @@
     "horse": "Rias Angel(IRE)",
     "detail": "place prob 55% \u00b7 top 3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": 6,
+    "place_count": 3,
+    "verified_at": "2026-11-28T16:47:40"
   },
   {
     "id": "Projected Order::277386::303142",
@@ -104266,8 +104269,9 @@
     "horse": "Rias Angel(IRE)",
     "detail": "win prob 21%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-11-28T16:47:40"
   },
   {
     "id": "Form-Adjusted Order::277386::301630",
@@ -104280,8 +104284,9 @@
     "horse": "Moyanna Castle(IRE)",
     "detail": "blended score 0.9025 \u00b7 win prob 18%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-11-28T16:47:40"
   },
   {
     "id": "Market Favorite::277387::301002",
@@ -104294,8 +104299,9 @@
     "horse": "Invincible Irish(IRE)",
     "detail": "win prob 55%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:02"
   },
   {
     "id": "Recent Form::277387::301002",
@@ -104308,8 +104314,9 @@
     "horse": "Invincible Irish(IRE)",
     "detail": "form 0074223",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:02"
   },
   {
     "id": "Form/Market Gap::277387::299661",
@@ -104322,8 +104329,9 @@
     "horse": "Scarlet Dream(IRE)",
     "detail": "form #2 vs market #4",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 7,
+    "verified_at": "2026-11-28T16:48:02"
   },
   {
     "id": "Each-Way::277387::301002",
@@ -104336,9 +104344,10 @@
     "horse": "Invincible Irish(IRE)",
     "detail": "place prob 94% \u00b7 top 3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 2,
+    "place_count": 3,
+    "verified_at": "2026-11-28T16:48:02"
   },
   {
     "id": "Projected Order::277387::301002",
@@ -104351,8 +104360,9 @@
     "horse": "Invincible Irish(IRE)",
     "detail": "win prob 55%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:02"
   },
   {
     "id": "Form-Adjusted Order::277387::301002",
@@ -104365,8 +104375,9 @@
     "horse": "Invincible Irish(IRE)",
     "detail": "blended score 1.0 \u00b7 win prob 55%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:02"
   },
   {
     "id": "Market Favorite::277388::273978",
@@ -104379,8 +104390,9 @@
     "horse": "Go Athletico(FR)",
     "detail": "win prob 16%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-11-28T16:48:03"
   },
   {
     "id": "Recent Form::277388::284671",
@@ -104393,8 +104405,9 @@
     "horse": "Carrigans Grove(IRE)",
     "detail": "form 07034515",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:03"
   },
   {
     "id": "Form/Market Gap::277388::294336",
@@ -104407,8 +104420,9 @@
     "horse": "My Cubby Bear(IRE)",
     "detail": "form #2 vs market #4",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 8,
+    "verified_at": "2026-11-28T16:48:03"
   },
   {
     "id": "Each-Way::277388::273978",
@@ -104421,9 +104435,10 @@
     "horse": "Go Athletico(FR)",
     "detail": "place prob 44% \u00b7 top 3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 1,
+    "place_count": 3,
+    "verified_at": "2026-11-28T16:48:03"
   },
   {
     "id": "Projected Order::277388::273978",
@@ -104436,8 +104451,9 @@
     "horse": "Go Athletico(FR)",
     "detail": "win prob 16%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-11-28T16:48:03"
   },
   {
     "id": "Form-Adjusted Order::277388::284671",
@@ -104450,8 +104466,9 @@
     "horse": "Carrigans Grove(IRE)",
     "detail": "blended score 0.9727 \u00b7 win prob 15%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:03"
   },
   {
     "id": "Market Favorite::277389::263685",
@@ -104464,8 +104481,9 @@
     "horse": "Not Just Any Eagle(IRE)",
     "detail": "win prob 25%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 9,
+    "verified_at": "2026-11-28T16:48:04"
   },
   {
     "id": "Recent Form::277389::263685",
@@ -104478,8 +104496,9 @@
     "horse": "Not Just Any Eagle(IRE)",
     "detail": "form 70324151",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 9,
+    "verified_at": "2026-11-28T16:48:04"
   },
   {
     "id": "Form/Market Gap::277389::246639",
@@ -104492,8 +104511,9 @@
     "horse": "Pillar Of Hope",
     "detail": "form #2 vs market #7",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 7,
+    "verified_at": "2026-11-28T16:48:04"
   },
   {
     "id": "Each-Way::277389::263685",
@@ -104506,9 +104526,10 @@
     "horse": "Not Just Any Eagle(IRE)",
     "detail": "place prob 64% \u00b7 top 3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": 9,
+    "place_count": 3,
+    "verified_at": "2026-11-28T16:48:04"
   },
   {
     "id": "Projected Order::277389::263685",
@@ -104521,8 +104542,9 @@
     "horse": "Not Just Any Eagle(IRE)",
     "detail": "win prob 25%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 9,
+    "verified_at": "2026-11-28T16:48:04"
   },
   {
     "id": "Form-Adjusted Order::277389::263685",
@@ -104535,8 +104557,9 @@
     "horse": "Not Just Any Eagle(IRE)",
     "detail": "blended score 1.0 \u00b7 win prob 25%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 9,
+    "verified_at": "2026-11-28T16:48:04"
   },
   {
     "id": "Market Favorite::277390::293028",
@@ -104549,8 +104572,9 @@
     "horse": "The Cosy Corner(IRE)",
     "detail": "win prob 18%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-11-28T16:48:05"
   },
   {
     "id": "Recent Form::277390::296110",
@@ -104563,8 +104587,9 @@
     "horse": "Bye Bye Now(IRE)",
     "detail": "form 44142764",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-11-28T16:48:05"
   },
   {
     "id": "Form/Market Gap::277390::296110",
@@ -104577,8 +104602,9 @@
     "horse": "Bye Bye Now(IRE)",
     "detail": "form #1 vs market #3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-11-28T16:48:05"
   },
   {
     "id": "Each-Way::277390::293028",
@@ -104591,9 +104617,10 @@
     "horse": "The Cosy Corner(IRE)",
     "detail": "place prob 51% \u00b7 top 3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 1,
+    "place_count": 3,
+    "verified_at": "2026-11-28T16:48:05"
   },
   {
     "id": "Projected Order::277390::293028",
@@ -104606,8 +104633,9 @@
     "horse": "The Cosy Corner(IRE)",
     "detail": "win prob 18%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-11-28T16:48:05"
   },
   {
     "id": "Form-Adjusted Order::277390::296110",
@@ -104620,8 +104648,9 @@
     "horse": "Bye Bye Now(IRE)",
     "detail": "blended score 0.8501 \u00b7 win prob 15%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-11-28T16:48:05"
   },
   {
     "id": "Market Favorite::277391::282995",
@@ -104634,8 +104663,9 @@
     "horse": "Movin And Groovin(IRE)",
     "detail": "win prob 24%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:27"
   },
   {
     "id": "Recent Form::277391::282995",
@@ -104648,8 +104678,9 @@
     "horse": "Movin And Groovin(IRE)",
     "detail": "form 75-137381",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:27"
   },
   {
     "id": "Form/Market Gap::277391::293128",
@@ -104662,8 +104693,9 @@
     "horse": "A Pretty Penny(IRE)",
     "detail": "form #2 vs market #8",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-11-28T16:48:27"
   },
   {
     "id": "Each-Way::277391::282995",
@@ -104676,9 +104708,10 @@
     "horse": "Movin And Groovin(IRE)",
     "detail": "place prob 60% \u00b7 top 3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 2,
+    "place_count": 3,
+    "verified_at": "2026-11-28T16:48:27"
   },
   {
     "id": "Projected Order::277391::282995",
@@ -104691,8 +104724,9 @@
     "horse": "Movin And Groovin(IRE)",
     "detail": "win prob 24%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:27"
   },
   {
     "id": "Form-Adjusted Order::277391::282995",
@@ -104705,8 +104739,9 @@
     "horse": "Movin And Groovin(IRE)",
     "detail": "blended score 1.0 \u00b7 win prob 24%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:27"
   },
   {
     "id": "Market Favorite::277383::294154",
@@ -104719,8 +104754,9 @@
     "horse": "Saxophonic",
     "detail": "win prob 32%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-11-28T16:48:28"
   },
   {
     "id": "Recent Form::277383::294154",
@@ -104733,8 +104769,9 @@
     "horse": "Saxophonic",
     "detail": "form 86441314",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-11-28T16:48:28"
   },
   {
     "id": "Form/Market Gap::277383::290977",
@@ -104747,8 +104784,9 @@
     "horse": "Storm On Jura",
     "detail": "form #2 vs market #4",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-11-28T16:48:28"
   },
   {
     "id": "Each-Way::277383::294154",
@@ -104761,9 +104799,10 @@
     "horse": "Saxophonic",
     "detail": "place prob 71% \u00b7 top 3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 1,
+    "place_count": 3,
+    "verified_at": "2026-11-28T16:48:28"
   },
   {
     "id": "Projected Order::277383::294154",
@@ -104776,8 +104815,9 @@
     "horse": "Saxophonic",
     "detail": "win prob 32%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-11-28T16:48:28"
   },
   {
     "id": "Form-Adjusted Order::277383::294154",
@@ -104790,8 +104830,9 @@
     "horse": "Saxophonic",
     "detail": "blended score 1.0 \u00b7 win prob 32%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-11-28T16:48:28"
   },
   {
     "id": "Market Favorite::277384::287181",
@@ -104804,8 +104845,9 @@
     "horse": "Spec Of Light",
     "detail": "win prob 17%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 12,
+    "verified_at": "2026-11-28T16:48:49"
   },
   {
     "id": "Recent Form::277384::287181",
@@ -104818,8 +104860,9 @@
     "horse": "Spec Of Light",
     "detail": "form 75884311",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 12,
+    "verified_at": "2026-11-28T16:48:49"
   },
   {
     "id": "Form/Market Gap::277384::251205",
@@ -104832,8 +104875,9 @@
     "horse": "Its A Love Thing",
     "detail": "form #2 vs market #6",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-11-28T16:48:49"
   },
   {
     "id": "Each-Way::277384::287181",
@@ -104846,9 +104890,10 @@
     "horse": "Spec Of Light",
     "detail": "place prob 46% \u00b7 top 3",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": 12,
+    "place_count": 3,
+    "verified_at": "2026-11-28T16:48:49"
   },
   {
     "id": "Projected Order::277384::287181",
@@ -104861,8 +104906,9 @@
     "horse": "Spec Of Light",
     "detail": "win prob 17%",
     "logged_at": "2026-11-27T17:58:01",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 12,
+    "verified_at": "2026-11-28T16:48:49"
   },
   {
     "id": "Form-Adjusted Order::277384::287181",
@@ -104875,6 +104921,659 @@
     "horse": "Spec Of Light",
     "detail": "blended score 1.0 \u00b7 win prob 17%",
     "logged_at": "2026-11-27T17:58:01",
+    "status": "miss",
+    "actual_position": 12,
+    "verified_at": "2026-11-28T16:48:49"
+  },
+  {
+    "id": "Market Favorite::277421::301683",
+    "category": "Market Favorite",
+    "id_race": "277421",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:00:00",
+    "title": "ALL-WEATHER CHAMPIONSHIP IS BACK NURSERY HANDICAP (5)",
+    "id_horse": "301683",
+    "horse": "Arthur Carrot",
+    "detail": "win prob 21%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277421::301942",
+    "category": "Recent Form",
+    "id_race": "277421",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:00:00",
+    "title": "ALL-WEATHER CHAMPIONSHIP IS BACK NURSERY HANDICAP (5)",
+    "id_horse": "301942",
+    "horse": "Lions Den(IRE)",
+    "detail": "form 61",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form/Market Gap::277421::301942",
+    "category": "Form/Market Gap",
+    "id_race": "277421",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:00:00",
+    "title": "ALL-WEATHER CHAMPIONSHIP IS BACK NURSERY HANDICAP (5)",
+    "id_horse": "301942",
+    "horse": "Lions Den(IRE)",
+    "detail": "form #1 vs market #8",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Each-Way::277421::301683",
+    "category": "Each-Way",
+    "id_race": "277421",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:00:00",
+    "title": "ALL-WEATHER CHAMPIONSHIP IS BACK NURSERY HANDICAP (5)",
+    "id_horse": "301683",
+    "horse": "Arthur Carrot",
+    "detail": "place prob 55% \u00b7 top 3",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null,
+    "place_count": 3
+  },
+  {
+    "id": "Projected Order::277421::301683",
+    "category": "Projected Order",
+    "id_race": "277421",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:00:00",
+    "title": "ALL-WEATHER CHAMPIONSHIP IS BACK NURSERY HANDICAP (5)",
+    "id_horse": "301683",
+    "horse": "Arthur Carrot",
+    "detail": "win prob 21%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form-Adjusted Order::277421::301683",
+    "category": "Form-Adjusted Order",
+    "id_race": "277421",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:00:00",
+    "title": "ALL-WEATHER CHAMPIONSHIP IS BACK NURSERY HANDICAP (5)",
+    "id_horse": "301683",
+    "horse": "Arthur Carrot",
+    "detail": "blended score 0.9347 \u00b7 win prob 21%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Market Favorite::277422::286863",
+    "category": "Market Favorite",
+    "id_race": "277422",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:30:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.I)",
+    "id_horse": "286863",
+    "horse": "Lady Mariko",
+    "detail": "win prob 18%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277422::289975",
+    "category": "Recent Form",
+    "id_race": "277422",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:30:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.I)",
+    "id_horse": "289975",
+    "horse": "Goldwork",
+    "detail": "form 37364431",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form/Market Gap::277422::285251",
+    "category": "Form/Market Gap",
+    "id_race": "277422",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:30:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.I)",
+    "id_horse": "285251",
+    "horse": "Tasdeed(FR)",
+    "detail": "form #2 vs market #4",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Each-Way::277422::286863",
+    "category": "Each-Way",
+    "id_race": "277422",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:30:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.I)",
+    "id_horse": "286863",
+    "horse": "Lady Mariko",
+    "detail": "place prob 49% \u00b7 top 3",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null,
+    "place_count": 3
+  },
+  {
+    "id": "Projected Order::277422::286863",
+    "category": "Projected Order",
+    "id_race": "277422",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:30:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.I)",
+    "id_horse": "286863",
+    "horse": "Lady Mariko",
+    "detail": "win prob 18%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form-Adjusted Order::277422::289975",
+    "category": "Form-Adjusted Order",
+    "id_race": "277422",
+    "course": "Southwell",
+    "race_time": "2026-11-28 17:30:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.I)",
+    "id_horse": "289975",
+    "horse": "Goldwork",
+    "detail": "blended score 0.9682 \u00b7 win prob 17%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Market Favorite::277423::293326",
+    "category": "Market Favorite",
+    "id_race": "277423",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:00:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.II)",
+    "id_horse": "293326",
+    "horse": "Decem Starr(IRE)",
+    "detail": "win prob 19%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277423::293908",
+    "category": "Recent Form",
+    "id_race": "277423",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:00:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.II)",
+    "id_horse": "293908",
+    "horse": "Mo Anam Chara(IRE)",
+    "detail": "form 42-012153",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form/Market Gap::277423::293908",
+    "category": "Form/Market Gap",
+    "id_race": "277423",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:00:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.II)",
+    "id_horse": "293908",
+    "horse": "Mo Anam Chara(IRE)",
+    "detail": "form #1 vs market #6",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Each-Way::277423::293326",
+    "category": "Each-Way",
+    "id_race": "277423",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:00:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.II)",
+    "id_horse": "293326",
+    "horse": "Decem Starr(IRE)",
+    "detail": "place prob 52% \u00b7 top 3",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null,
+    "place_count": 3
+  },
+  {
+    "id": "Projected Order::277423::293326",
+    "category": "Projected Order",
+    "id_race": "277423",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:00:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.II)",
+    "id_horse": "293326",
+    "horse": "Decem Starr(IRE)",
+    "detail": "win prob 19%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form-Adjusted Order::277423::293326",
+    "category": "Form-Adjusted Order",
+    "id_race": "277423",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:00:00",
+    "title": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) (D.II)",
+    "id_horse": "293326",
+    "horse": "Decem Starr(IRE)",
+    "detail": "blended score 0.7607 \u00b7 win prob 19%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Market Favorite::277424::303419",
+    "category": "Market Favorite",
+    "id_race": "277424",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:30:00",
+    "title": "AWC SEASON 14 HAS BEGUN EBF FILLIES NOVICE STAKES (3)",
+    "id_horse": "303419",
+    "horse": "Unfurled(IRE)",
+    "detail": "win prob 28%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277424::303419",
+    "category": "Recent Form",
+    "id_race": "277424",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:30:00",
+    "title": "AWC SEASON 14 HAS BEGUN EBF FILLIES NOVICE STAKES (3)",
+    "id_horse": "303419",
+    "horse": "Unfurled(IRE)",
+    "detail": "form 2",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form/Market Gap::277424::301757",
+    "category": "Form/Market Gap",
+    "id_race": "277424",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:30:00",
+    "title": "AWC SEASON 14 HAS BEGUN EBF FILLIES NOVICE STAKES (3)",
+    "id_horse": "301757",
+    "horse": "Late Night Show",
+    "detail": "form #2 vs market #5",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Each-Way::277424::303419",
+    "category": "Each-Way",
+    "id_race": "277424",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:30:00",
+    "title": "AWC SEASON 14 HAS BEGUN EBF FILLIES NOVICE STAKES (3)",
+    "id_horse": "303419",
+    "horse": "Unfurled(IRE)",
+    "detail": "place prob 72% \u00b7 top 3",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null,
+    "place_count": 3
+  },
+  {
+    "id": "Projected Order::277424::303419",
+    "category": "Projected Order",
+    "id_race": "277424",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:30:00",
+    "title": "AWC SEASON 14 HAS BEGUN EBF FILLIES NOVICE STAKES (3)",
+    "id_horse": "303419",
+    "horse": "Unfurled(IRE)",
+    "detail": "win prob 28%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form-Adjusted Order::277424::303419",
+    "category": "Form-Adjusted Order",
+    "id_race": "277424",
+    "course": "Southwell",
+    "race_time": "2026-11-28 18:30:00",
+    "title": "AWC SEASON 14 HAS BEGUN EBF FILLIES NOVICE STAKES (3)",
+    "id_horse": "303419",
+    "horse": "Unfurled(IRE)",
+    "detail": "blended score 1.0 \u00b7 win prob 28%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Market Favorite::277425::300046",
+    "category": "Market Favorite",
+    "id_race": "277425",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:00:00",
+    "title": "AWC FINALS DAY AT NEWCASTLE 26th MARCH NURSERY HANDICAP (4)",
+    "id_horse": "300046",
+    "horse": "Henley On Thames(IRE)",
+    "detail": "win prob 28%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277425::302547",
+    "category": "Recent Form",
+    "id_race": "277425",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:00:00",
+    "title": "AWC FINALS DAY AT NEWCASTLE 26th MARCH NURSERY HANDICAP (4)",
+    "id_horse": "302547",
+    "horse": "Palms Oasis",
+    "detail": "form 421",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Each-Way::277425::300046",
+    "category": "Each-Way",
+    "id_race": "277425",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:00:00",
+    "title": "AWC FINALS DAY AT NEWCASTLE 26th MARCH NURSERY HANDICAP (4)",
+    "id_horse": "300046",
+    "horse": "Henley On Thames(IRE)",
+    "detail": "place prob 70% \u00b7 top 3",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null,
+    "place_count": 3
+  },
+  {
+    "id": "Projected Order::277425::300046",
+    "category": "Projected Order",
+    "id_race": "277425",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:00:00",
+    "title": "AWC FINALS DAY AT NEWCASTLE 26th MARCH NURSERY HANDICAP (4)",
+    "id_horse": "300046",
+    "horse": "Henley On Thames(IRE)",
+    "detail": "win prob 28%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form-Adjusted Order::277425::300046",
+    "category": "Form-Adjusted Order",
+    "id_race": "277425",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:00:00",
+    "title": "AWC FINALS DAY AT NEWCASTLE 26th MARCH NURSERY HANDICAP (4)",
+    "id_horse": "300046",
+    "horse": "Henley On Thames(IRE)",
+    "detail": "blended score 0.9663 \u00b7 win prob 28%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Market Favorite::277426::283789",
+    "category": "Market Favorite",
+    "id_race": "277426",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:30:00",
+    "title": "MIDNITE BUILT DIFFERENT HANDICAP (2)",
+    "id_horse": "283789",
+    "horse": "Elyam",
+    "detail": "win prob 48%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277426::283789",
+    "category": "Recent Form",
+    "id_race": "277426",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:30:00",
+    "title": "MIDNITE BUILT DIFFERENT HANDICAP (2)",
+    "id_horse": "283789",
+    "horse": "Elyam",
+    "detail": "form 353/111",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Each-Way::277426::283789",
+    "category": "Each-Way",
+    "id_race": "277426",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:30:00",
+    "title": "MIDNITE BUILT DIFFERENT HANDICAP (2)",
+    "id_horse": "283789",
+    "horse": "Elyam",
+    "detail": "place prob 77% \u00b7 top 2",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null,
+    "place_count": 2
+  },
+  {
+    "id": "Projected Order::277426::283789",
+    "category": "Projected Order",
+    "id_race": "277426",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:30:00",
+    "title": "MIDNITE BUILT DIFFERENT HANDICAP (2)",
+    "id_horse": "283789",
+    "horse": "Elyam",
+    "detail": "win prob 48%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form-Adjusted Order::277426::283789",
+    "category": "Form-Adjusted Order",
+    "id_race": "277426",
+    "course": "Southwell",
+    "race_time": "2026-11-28 19:30:00",
+    "title": "MIDNITE BUILT DIFFERENT HANDICAP (2)",
+    "id_horse": "283789",
+    "horse": "Elyam",
+    "detail": "blended score 1.0 \u00b7 win prob 48%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Market Favorite::277427::293677",
+    "category": "Market Favorite",
+    "id_race": "277427",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:00:00",
+    "title": "MIDNITE: BUILT FOR 2027 NOT 2007 HANDICAP (4)",
+    "id_horse": "293677",
+    "horse": "Atticum",
+    "detail": "win prob 30%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277427::294049",
+    "category": "Recent Form",
+    "id_race": "277427",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:00:00",
+    "title": "MIDNITE: BUILT FOR 2027 NOT 2007 HANDICAP (4)",
+    "id_horse": "294049",
+    "horse": "Leading Times",
+    "detail": "form 12-161",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form/Market Gap::277427::274658",
+    "category": "Form/Market Gap",
+    "id_race": "277427",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:00:00",
+    "title": "MIDNITE: BUILT FOR 2027 NOT 2007 HANDICAP (4)",
+    "id_horse": "274658",
+    "horse": "Fenlander",
+    "detail": "form #2 vs market #7",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Each-Way::277427::293677",
+    "category": "Each-Way",
+    "id_race": "277427",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:00:00",
+    "title": "MIDNITE: BUILT FOR 2027 NOT 2007 HANDICAP (4)",
+    "id_horse": "293677",
+    "horse": "Atticum",
+    "detail": "place prob 55% \u00b7 top 2",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null,
+    "place_count": 2
+  },
+  {
+    "id": "Projected Order::277427::293677",
+    "category": "Projected Order",
+    "id_race": "277427",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:00:00",
+    "title": "MIDNITE: BUILT FOR 2027 NOT 2007 HANDICAP (4)",
+    "id_horse": "293677",
+    "horse": "Atticum",
+    "detail": "win prob 30%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form-Adjusted Order::277427::294049",
+    "category": "Form-Adjusted Order",
+    "id_race": "277427",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:00:00",
+    "title": "MIDNITE: BUILT FOR 2027 NOT 2007 HANDICAP (4)",
+    "id_horse": "294049",
+    "horse": "Leading Times",
+    "detail": "blended score 0.8434 \u00b7 win prob 24%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Market Favorite::277428::292924",
+    "category": "Market Favorite",
+    "id_race": "277428",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:30:00",
+    "title": "MAKE THE MOVE TO MIDNITE HANDICAP (2)",
+    "id_horse": "292924",
+    "horse": "Lord Dor(GER)",
+    "detail": "win prob 39%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277428::278050",
+    "category": "Recent Form",
+    "id_race": "277428",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:30:00",
+    "title": "MAKE THE MOVE TO MIDNITE HANDICAP (2)",
+    "id_horse": "278050",
+    "horse": "Tawajjah(IRE)",
+    "detail": "form 221/213",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form/Market Gap::277428::278050",
+    "category": "Form/Market Gap",
+    "id_race": "277428",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:30:00",
+    "title": "MAKE THE MOVE TO MIDNITE HANDICAP (2)",
+    "id_horse": "278050",
+    "horse": "Tawajjah(IRE)",
+    "detail": "form #1 vs market #3",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Each-Way::277428::292924",
+    "category": "Each-Way",
+    "id_race": "277428",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:30:00",
+    "title": "MAKE THE MOVE TO MIDNITE HANDICAP (2)",
+    "id_horse": "292924",
+    "horse": "Lord Dor(GER)",
+    "detail": "place prob 67% \u00b7 top 2",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null,
+    "place_count": 2
+  },
+  {
+    "id": "Projected Order::277428::292924",
+    "category": "Projected Order",
+    "id_race": "277428",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:30:00",
+    "title": "MAKE THE MOVE TO MIDNITE HANDICAP (2)",
+    "id_horse": "292924",
+    "horse": "Lord Dor(GER)",
+    "detail": "win prob 39%",
+    "logged_at": "2026-11-28T16:43:39",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Form-Adjusted Order::277428::292924",
+    "category": "Form-Adjusted Order",
+    "id_race": "277428",
+    "course": "Southwell",
+    "race_time": "2026-11-28 20:30:00",
+    "title": "MAKE THE MOVE TO MIDNITE HANDICAP (2)",
+    "id_horse": "292924",
+    "horse": "Lord Dor(GER)",
+    "detail": "blended score 0.8931 \u00b7 win prob 39%",
+    "logged_at": "2026-11-28T16:43:39",
     "status": "pending",
     "actual_position": null
   }
