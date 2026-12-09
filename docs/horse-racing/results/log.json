@@ -110358,8 +110358,9 @@
     "horse": "On A Boat That Day(IRE)",
     "detail": "win prob 35%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:18:18"
   },
   {
     "id": "Recent Form::277668::304022",
@@ -110372,8 +110373,9 @@
     "horse": "On A Boat That Day(IRE)",
     "detail": "form 3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:18:18"
   },
   {
     "id": "Form/Market Gap::277668::303315",
@@ -110386,8 +110388,9 @@
     "horse": "Quite Simple(AUS)",
     "detail": "form #2 vs market #4",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-09T23:18:18"
   },
   {
     "id": "Each-Way::277668::304022",
@@ -110400,9 +110403,10 @@
     "horse": "On A Boat That Day(IRE)",
     "detail": "place prob 64% \u00b7 top 2",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 2
+    "status": "hit",
+    "actual_position": 1,
+    "place_count": 2,
+    "verified_at": "2026-12-09T23:18:18"
   },
   {
     "id": "Projected Order::277668::304022",
@@ -110415,8 +110419,9 @@
     "horse": "On A Boat That Day(IRE)",
     "detail": "win prob 35%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:18:18"
   },
   {
     "id": "Form-Adjusted Order::277668::304022",
@@ -110429,8 +110434,9 @@
     "horse": "On A Boat That Day(IRE)",
     "detail": "blended score 1.0 \u00b7 win prob 35%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:18:18"
   },
   {
     "id": "Market Favorite::277669::293880",
@@ -110443,8 +110449,9 @@
     "horse": "Starmade(IRE)",
     "detail": "win prob 28%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-12-09T23:18:39"
   },
   {
     "id": "Recent Form::277669::282615",
@@ -110457,8 +110464,9 @@
     "horse": "Kinetic Force",
     "detail": "form 07732431",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-09T23:18:39"
   },
   {
     "id": "Form/Market Gap::277669::282615",
@@ -110471,8 +110479,9 @@
     "horse": "Kinetic Force",
     "detail": "form #1 vs market #3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-09T23:18:39"
   },
   {
     "id": "Form/Market Gap::277669::279432",
@@ -110485,8 +110494,9 @@
     "horse": "Marching Mac(IRE)",
     "detail": "form #2 vs market #7",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 9,
+    "verified_at": "2026-12-09T23:18:39"
   },
   {
     "id": "Each-Way::277669::293880",
@@ -110499,9 +110509,10 @@
     "horse": "Starmade(IRE)",
     "detail": "place prob 69% \u00b7 top 3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 3,
+    "place_count": 3,
+    "verified_at": "2026-12-09T23:18:39"
   },
   {
     "id": "Projected Order::277669::293880",
@@ -110514,8 +110525,9 @@
     "horse": "Starmade(IRE)",
     "detail": "win prob 28%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-12-09T23:18:39"
   },
   {
     "id": "Form-Adjusted Order::277669::293880",
@@ -110528,8 +110540,9 @@
     "horse": "Starmade(IRE)",
     "detail": "blended score 0.8638 \u00b7 win prob 28%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-12-09T23:18:39"
   },
   {
     "id": "Market Favorite::277670::280151",
@@ -110542,8 +110555,9 @@
     "horse": "Jimmy Knocker(IRE)",
     "detail": "win prob 21%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 5,
+    "verified_at": "2026-12-09T23:18:41"
   },
   {
     "id": "Recent Form::277670::289476",
@@ -110556,8 +110570,9 @@
     "horse": "Go Victor(IRE)",
     "detail": "form 91301121",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-09T23:18:41"
   },
   {
     "id": "Form/Market Gap::277670::289476",
@@ -110570,8 +110585,9 @@
     "horse": "Go Victor(IRE)",
     "detail": "form #1 vs market #3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-09T23:18:41"
   },
   {
     "id": "Form/Market Gap::277670::293934",
@@ -110584,8 +110600,9 @@
     "horse": "Storm Esme",
     "detail": "form #2 vs market #6",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 7,
+    "verified_at": "2026-12-09T23:18:41"
   },
   {
     "id": "Each-Way::277670::280151",
@@ -110598,9 +110615,10 @@
     "horse": "Jimmy Knocker(IRE)",
     "detail": "place prob 56% \u00b7 top 3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": 5,
+    "place_count": 3,
+    "verified_at": "2026-12-09T23:18:41"
   },
   {
     "id": "Projected Order::277670::280151",
@@ -110613,8 +110631,9 @@
     "horse": "Jimmy Knocker(IRE)",
     "detail": "win prob 21%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 5,
+    "verified_at": "2026-12-09T23:18:41"
   },
   {
     "id": "Form-Adjusted Order::277670::280151",
@@ -110627,8 +110646,9 @@
     "horse": "Jimmy Knocker(IRE)",
     "detail": "blended score 0.8838 \u00b7 win prob 21%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 5,
+    "verified_at": "2026-12-09T23:18:41"
   },
   {
     "id": "Market Favorite::277671::277921",
@@ -110641,8 +110661,9 @@
     "horse": "Lions House",
     "detail": "win prob 26%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-09T23:18:42"
   },
   {
     "id": "Recent Form::277671::293042",
@@ -110655,8 +110676,9 @@
     "horse": "Justmyluck",
     "detail": "form 85997041",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:18:42"
   },
   {
     "id": "Form/Market Gap::277671::293042",
@@ -110669,8 +110691,9 @@
     "horse": "Justmyluck",
     "detail": "form #1 vs market #3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:18:42"
   },
   {
     "id": "Form/Market Gap::277671::262742",
@@ -110683,8 +110706,9 @@
     "horse": "Kings Crown(IRE)",
     "detail": "form #2 vs market #5",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-09T23:18:42"
   },
   {
     "id": "Each-Way::277671::277921",
@@ -110697,9 +110721,10 @@
     "horse": "Lions House",
     "detail": "place prob 66% \u00b7 top 3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 2,
+    "place_count": 3,
+    "verified_at": "2026-12-09T23:18:42"
   },
   {
     "id": "Projected Order::277671::277921",
@@ -110712,8 +110737,9 @@
     "horse": "Lions House",
     "detail": "win prob 26%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-09T23:18:42"
   },
   {
     "id": "Form-Adjusted Order::277671::277921",
@@ -110726,8 +110752,9 @@
     "horse": "Lions House",
     "detail": "blended score 0.8119 \u00b7 win prob 26%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-09T23:18:42"
   },
   {
     "id": "Market Favorite::277672::274485",
@@ -110740,8 +110767,9 @@
     "horse": "Tomorrow Day",
     "detail": "win prob 27%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-12-09T23:19:03"
   },
   {
     "id": "Recent Form::277672::274485",
@@ -110754,8 +110782,9 @@
     "horse": "Tomorrow Day",
     "detail": "form 0-2213415",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-12-09T23:19:03"
   },
   {
     "id": "Each-Way::277672::274485",
@@ -110768,9 +110797,10 @@
     "horse": "Tomorrow Day",
     "detail": "place prob 69% \u00b7 top 3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 3,
+    "place_count": 3,
+    "verified_at": "2026-12-09T23:19:03"
   },
   {
     "id": "Projected Order::277672::274485",
@@ -110783,8 +110813,9 @@
     "horse": "Tomorrow Day",
     "detail": "win prob 27%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-12-09T23:19:03"
   },
   {
     "id": "Form-Adjusted Order::277672::274485",
@@ -110797,8 +110828,9 @@
     "horse": "Tomorrow Day",
     "detail": "blended score 1.0 \u00b7 win prob 27%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 3,
+    "verified_at": "2026-12-09T23:19:03"
   },
   {
     "id": "Market Favorite::277673::292142",
@@ -110811,8 +110843,9 @@
     "horse": "Asian Journey(IRE)",
     "detail": "win prob 29%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:19:05"
   },
   {
     "id": "Recent Form::277673::292142",
@@ -110825,8 +110858,9 @@
     "horse": "Asian Journey(IRE)",
     "detail": "form 51238571",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:19:05"
   },
   {
     "id": "Each-Way::277673::292142",
@@ -110839,9 +110873,10 @@
     "horse": "Asian Journey(IRE)",
     "detail": "place prob 74% \u00b7 top 3",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 1,
+    "place_count": 3,
+    "verified_at": "2026-12-09T23:19:05"
   },
   {
     "id": "Projected Order::277673::292142",
@@ -110854,8 +110889,9 @@
     "horse": "Asian Journey(IRE)",
     "detail": "win prob 29%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:19:05"
   },
   {
     "id": "Form-Adjusted Order::277673::292142",
@@ -110868,7 +110904,8 @@
     "horse": "Asian Journey(IRE)",
     "detail": "blended score 1.0 \u00b7 win prob 29%",
     "logged_at": "2026-12-05T16:55:33",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-09T23:19:05"
   }
 ]
