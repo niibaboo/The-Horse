@@ -110919,8 +110919,9 @@
     "horse": "Thesoldiersminit(IRE)",
     "detail": "win prob 19%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-12T23:57:26"
   },
   {
     "id": "Recent Form::277846::296228",
@@ -110933,8 +110934,9 @@
     "horse": "Diamond White(IRE)",
     "detail": "form 32-722619",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-12T23:57:26"
   },
   {
     "id": "Form/Market Gap::277846::296228",
@@ -110947,8 +110949,9 @@
     "horse": "Diamond White(IRE)",
     "detail": "form #1 vs market #7",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-12T23:57:26"
   },
   {
     "id": "Form/Market Gap::277846::261544",
@@ -110961,8 +110964,9 @@
     "horse": "Hellfire Princess",
     "detail": "form #2 vs market #8",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 7,
+    "verified_at": "2026-12-12T23:57:26"
   },
   {
     "id": "Each-Way::277846::294641",
@@ -110975,9 +110979,10 @@
     "horse": "Thesoldiersminit(IRE)",
     "detail": "place prob 54% \u00b7 top 3",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 1,
+    "place_count": 3,
+    "verified_at": "2026-12-12T23:57:26"
   },
   {
     "id": "Projected Order::277846::294641",
@@ -110990,8 +110995,9 @@
     "horse": "Thesoldiersminit(IRE)",
     "detail": "win prob 19%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-12T23:57:26"
   },
   {
     "id": "Form-Adjusted Order::277846::287855",
@@ -111004,8 +111010,9 @@
     "horse": "Soldier In Mayo(IRE)",
     "detail": "blended score 0.919 \u00b7 win prob 19%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-12T23:57:26"
   },
   {
     "id": "Market Favorite::277847::297149",
@@ -111018,8 +111025,9 @@
     "horse": "Rices Pool(IRE)",
     "detail": "win prob 44%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-12T23:57:28"
   },
   {
     "id": "Recent Form::277847::295253",
@@ -111032,8 +111040,9 @@
     "horse": "Turbocharged(IRE)",
     "detail": "form 31-1",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-12T23:57:28"
   },
   {
     "id": "Each-Way::277847::297149",
@@ -111046,9 +111055,10 @@
     "horse": "Rices Pool(IRE)",
     "detail": "place prob 94% \u00b7 top 3",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 1,
+    "place_count": 3,
+    "verified_at": "2026-12-12T23:57:28"
   },
   {
     "id": "Projected Order::277847::297149",
@@ -111061,8 +111071,9 @@
     "horse": "Rices Pool(IRE)",
     "detail": "win prob 44%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-12T23:57:28"
   },
   {
     "id": "Form-Adjusted Order::277847::295253",
@@ -111075,8 +111086,9 @@
     "horse": "Turbocharged(IRE)",
     "detail": "blended score 0.9223 \u00b7 win prob 39%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-12T23:57:28"
   },
   {
     "id": "Market Favorite::277848::295469",
@@ -111089,8 +111101,9 @@
     "horse": "Eastern Fire(IRE)",
     "detail": "win prob 39%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-12T23:57:49"
   },
   {
     "id": "Recent Form::277848::295469",
@@ -111103,8 +111116,9 @@
     "horse": "Eastern Fire(IRE)",
     "detail": "form 21-F1",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-12T23:57:49"
   },
   {
     "id": "Each-Way::277848::295469",
@@ -111117,9 +111131,10 @@
     "horse": "Eastern Fire(IRE)",
     "detail": "place prob 91% \u00b7 top 3",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "hit",
+    "actual_position": 2,
+    "place_count": 3,
+    "verified_at": "2026-12-12T23:57:49"
   },
   {
     "id": "Projected Order::277848::295469",
@@ -111132,8 +111147,9 @@
     "horse": "Eastern Fire(IRE)",
     "detail": "win prob 39%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-12T23:57:49"
   },
   {
     "id": "Form-Adjusted Order::277848::295469",
@@ -111146,8 +111162,9 @@
     "horse": "Eastern Fire(IRE)",
     "detail": "blended score 1.0 \u00b7 win prob 39%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-12T23:57:49"
   },
   {
     "id": "Market Favorite::277849::285940",
@@ -117678,6 +117695,20 @@
     "horse": "Palliser",
     "detail": "blended score 0.8853 \u00b7 win prob 26%",
     "logged_at": "2026-12-12T01:23:27",
+    "status": "pending",
+    "actual_position": null
+  },
+  {
+    "id": "Recent Form::277891::295099",
+    "category": "Recent Form",
+    "id_race": "277891",
+    "course": "Doncaster",
+    "race_time": "2026-12-12 12:21:00",
+    "title": "BET365 NOVICES LIMITED HANDICAP CHASE (3)",
+    "id_horse": "295099",
+    "horse": "Gaelic Rover(IRE)",
+    "detail": "form 321F3-1",
+    "logged_at": "2026-12-12T23:52:15",
     "status": "pending",
     "actual_position": null
   }
