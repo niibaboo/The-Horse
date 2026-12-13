@@ -111177,8 +111177,9 @@
     "horse": "Babatunde(IRE)",
     "detail": "win prob 23%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:33"
   },
   {
     "id": "Recent Form::277849::248955",
@@ -111191,8 +111192,9 @@
     "horse": "Fay Ce Que Voudras(IRE)",
     "detail": "form 645F111-1",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-13T23:40:33"
   },
   {
     "id": "Form/Market Gap::277849::279689",
@@ -111205,8 +111207,9 @@
     "horse": "Fortified Fortune(IRE)",
     "detail": "form #2 vs market #9",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "pu",
+    "verified_at": "2026-12-13T23:40:33"
   },
   {
     "id": "Each-Way::277849::285940",
@@ -111219,9 +111222,10 @@
     "horse": "Babatunde(IRE)",
     "detail": "place prob 59% \u00b7 top 3",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": 4,
+    "place_count": 3,
+    "verified_at": "2026-12-13T23:40:33"
   },
   {
     "id": "Projected Order::277849::285940",
@@ -111234,8 +111238,9 @@
     "horse": "Babatunde(IRE)",
     "detail": "win prob 23%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:33"
   },
   {
     "id": "Form-Adjusted Order::277849::248955",
@@ -111248,8 +111253,9 @@
     "horse": "Fay Ce Que Voudras(IRE)",
     "detail": "blended score 0.8096 \u00b7 win prob 17%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-13T23:40:33"
   },
   {
     "id": "Market Favorite::277850::262000",
@@ -111262,8 +111268,9 @@
     "horse": "Major Fortune(IRE)",
     "detail": "win prob 35%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:54"
   },
   {
     "id": "Recent Form::277850::277337",
@@ -111276,8 +111283,9 @@
     "horse": "Big City Roller",
     "detail": "form 1/5161-",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "pu",
+    "verified_at": "2026-12-13T23:40:54"
   },
   {
     "id": "Form/Market Gap::277850::277337",
@@ -111290,8 +111298,9 @@
     "horse": "Big City Roller",
     "detail": "form #1 vs market #4",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "pu",
+    "verified_at": "2026-12-13T23:40:54"
   },
   {
     "id": "Each-Way::277850::262000",
@@ -111304,9 +111313,10 @@
     "horse": "Major Fortune(IRE)",
     "detail": "place prob 78% \u00b7 top 3",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": 4,
+    "place_count": 3,
+    "verified_at": "2026-12-13T23:40:54"
   },
   {
     "id": "Projected Order::277850::262000",
@@ -111319,8 +111329,9 @@
     "horse": "Major Fortune(IRE)",
     "detail": "win prob 35%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:54"
   },
   {
     "id": "Form-Adjusted Order::277850::262000",
@@ -111333,8 +111344,9 @@
     "horse": "Major Fortune(IRE)",
     "detail": "blended score 0.9757 \u00b7 win prob 35%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:54"
   },
   {
     "id": "Market Favorite::277851::277517",
@@ -111347,8 +111359,9 @@
     "horse": "Kap Ouest(FR)",
     "detail": "win prob 18%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "ur",
+    "verified_at": "2026-12-13T23:40:55"
   },
   {
     "id": "Recent Form::277851::286043",
@@ -111361,8 +111374,9 @@
     "horse": "Hes Bresilian",
     "detail": "form 2/361213-1",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 5,
+    "verified_at": "2026-12-13T23:40:55"
   },
   {
     "id": "Each-Way::277851::277517",
@@ -111375,9 +111389,10 @@
     "horse": "Kap Ouest(FR)",
     "detail": "place prob 51% \u00b7 top 3",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": "ur",
+    "place_count": 3,
+    "verified_at": "2026-12-13T23:40:55"
   },
   {
     "id": "Projected Order::277851::277517",
@@ -111390,8 +111405,9 @@
     "horse": "Kap Ouest(FR)",
     "detail": "win prob 18%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "ur",
+    "verified_at": "2026-12-13T23:40:55"
   },
   {
     "id": "Form-Adjusted Order::277851::277517",
@@ -111404,8 +111420,9 @@
     "horse": "Kap Ouest(FR)",
     "detail": "blended score 0.907 \u00b7 win prob 18%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "ur",
+    "verified_at": "2026-12-13T23:40:55"
   },
   {
     "id": "Market Favorite::277852::287440",
@@ -111418,8 +111435,9 @@
     "horse": "Lancelot Allen(FR)",
     "detail": "win prob 17%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "pu",
+    "verified_at": "2026-12-13T23:40:56"
   },
   {
     "id": "Recent Form::277852::287440",
@@ -111432,8 +111450,9 @@
     "horse": "Lancelot Allen(FR)",
     "detail": "form 10/1-",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "pu",
+    "verified_at": "2026-12-13T23:40:56"
   },
   {
     "id": "Each-Way::277852::287440",
@@ -111446,9 +111465,10 @@
     "horse": "Lancelot Allen(FR)",
     "detail": "place prob 47% \u00b7 top 3",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": "pu",
+    "place_count": 3,
+    "verified_at": "2026-12-13T23:40:56"
   },
   {
     "id": "Projected Order::277852::287440",
@@ -111461,8 +111481,9 @@
     "horse": "Lancelot Allen(FR)",
     "detail": "win prob 17%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "pu",
+    "verified_at": "2026-12-13T23:40:56"
   },
   {
     "id": "Form-Adjusted Order::277852::287440",
@@ -111475,8 +111496,9 @@
     "horse": "Lancelot Allen(FR)",
     "detail": "blended score 1.0 \u00b7 win prob 17%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "pu",
+    "verified_at": "2026-12-13T23:40:56"
   },
   {
     "id": "Market Favorite::277853::303889",
@@ -111489,8 +111511,9 @@
     "horse": "Sunshine Sheila(FR)",
     "detail": "win prob 24%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:57"
   },
   {
     "id": "Recent Form::277853::303889",
@@ -111503,8 +111526,9 @@
     "horse": "Sunshine Sheila(FR)",
     "detail": "form 1",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:57"
   },
   {
     "id": "Form/Market Gap::277853::303925",
@@ -111517,8 +111541,9 @@
     "horse": "Folkham",
     "detail": "form #2 vs market #4",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-13T23:40:57"
   },
   {
     "id": "Each-Way::277853::303889",
@@ -111531,9 +111556,10 @@
     "horse": "Sunshine Sheila(FR)",
     "detail": "place prob 64% \u00b7 top 3",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 3
+    "status": "miss",
+    "actual_position": 4,
+    "place_count": 3,
+    "verified_at": "2026-12-13T23:40:57"
   },
   {
     "id": "Projected Order::277853::303889",
@@ -111546,8 +111572,9 @@
     "horse": "Sunshine Sheila(FR)",
     "detail": "win prob 24%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:57"
   },
   {
     "id": "Form-Adjusted Order::277853::303889",
@@ -111560,8 +111587,9 @@
     "horse": "Sunshine Sheila(FR)",
     "detail": "blended score 1.0 \u00b7 win prob 24%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:40:57"
   },
   {
     "id": "Market Favorite::277854::297408",
@@ -111574,8 +111602,9 @@
     "horse": "Roccontier",
     "detail": "win prob 44%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-13T23:41:18"
   },
   {
     "id": "Recent Form::277854::297408",
@@ -111588,8 +111617,9 @@
     "horse": "Roccontier",
     "detail": "form 1-",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-13T23:41:18"
   },
   {
     "id": "Each-Way::277854::297408",
@@ -111602,9 +111632,10 @@
     "horse": "Roccontier",
     "detail": "place prob 73% \u00b7 top 2",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 2
+    "status": "hit",
+    "actual_position": 1,
+    "place_count": 2,
+    "verified_at": "2026-12-13T23:41:18"
   },
   {
     "id": "Projected Order::277854::297408",
@@ -111617,8 +111648,9 @@
     "horse": "Roccontier",
     "detail": "win prob 44%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-13T23:41:18"
   },
   {
     "id": "Form-Adjusted Order::277854::297408",
@@ -111631,8 +111663,9 @@
     "horse": "Roccontier",
     "detail": "blended score 1.0 \u00b7 win prob 44%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "hit",
+    "actual_position": 1,
+    "verified_at": "2026-12-13T23:41:18"
   },
   {
     "id": "Market Favorite::277855::287814",
@@ -111645,8 +111678,9 @@
     "horse": "Bossman Jack",
     "detail": "win prob 58%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "F",
+    "verified_at": "2026-12-13T23:41:19"
   },
   {
     "id": "Recent Form::277855::287814",
@@ -111659,8 +111693,9 @@
     "horse": "Bossman Jack",
     "detail": "form 1/31161-1",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "F",
+    "verified_at": "2026-12-13T23:41:19"
   },
   {
     "id": "Projected Order::277855::287814",
@@ -111673,8 +111708,9 @@
     "horse": "Bossman Jack",
     "detail": "win prob 58%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "F",
+    "verified_at": "2026-12-13T23:41:19"
   },
   {
     "id": "Form-Adjusted Order::277855::287814",
@@ -111687,8 +111723,9 @@
     "horse": "Bossman Jack",
     "detail": "blended score 1.0 \u00b7 win prob 58%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": "F",
+    "verified_at": "2026-12-13T23:41:19"
   },
   {
     "id": "Market Favorite::277856::303944",
@@ -111701,8 +111738,9 @@
     "horse": "Made In Reugny(FR)",
     "detail": "win prob 38%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-13T23:41:20"
   },
   {
     "id": "Recent Form::277856::303944",
@@ -111715,8 +111753,9 @@
     "horse": "Made In Reugny(FR)",
     "detail": "form 2-1",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-13T23:41:20"
   },
   {
     "id": "Form/Market Gap::277856::287398",
@@ -111729,8 +111768,9 @@
     "horse": "Without Burlington",
     "detail": "form #2 vs market #5",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 4,
+    "verified_at": "2026-12-13T23:41:20"
   },
   {
     "id": "Each-Way::277856::303944",
@@ -111743,9 +111783,10 @@
     "horse": "Made In Reugny(FR)",
     "detail": "place prob 66% \u00b7 top 2",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 2
+    "status": "hit",
+    "actual_position": 2,
+    "place_count": 2,
+    "verified_at": "2026-12-13T23:41:20"
   },
   {
     "id": "Projected Order::277856::303944",
@@ -111758,8 +111799,9 @@
     "horse": "Made In Reugny(FR)",
     "detail": "win prob 38%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-13T23:41:20"
   },
   {
     "id": "Form-Adjusted Order::277856::303944",
@@ -111772,8 +111814,9 @@
     "horse": "Made In Reugny(FR)",
     "detail": "blended score 1.0 \u00b7 win prob 38%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 2,
+    "verified_at": "2026-12-13T23:41:20"
   },
   {
     "id": "Market Favorite::277857::297980",
@@ -111786,8 +111829,9 @@
     "horse": "Emidio Pepe(FR)",
     "detail": "win prob 31%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-12-13T23:41:42"
   },
   {
     "id": "Recent Form::277857::297980",
@@ -111800,8 +111844,9 @@
     "horse": "Emidio Pepe(FR)",
     "detail": "form 1124/714-1",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-12-13T23:41:42"
   },
   {
     "id": "Form/Market Gap::277857::279876",
@@ -111814,8 +111859,9 @@
     "horse": "Kingston James(IRE)",
     "detail": "form #2 vs market #6",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 5,
+    "verified_at": "2026-12-13T23:41:42"
   },
   {
     "id": "Each-Way::277857::297980",
@@ -111828,9 +111874,10 @@
     "horse": "Emidio Pepe(FR)",
     "detail": "place prob 57% \u00b7 top 2",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null,
-    "place_count": 2
+    "status": "miss",
+    "actual_position": 6,
+    "place_count": 2,
+    "verified_at": "2026-12-13T23:41:42"
   },
   {
     "id": "Projected Order::277857::297980",
@@ -111843,8 +111890,9 @@
     "horse": "Emidio Pepe(FR)",
     "detail": "win prob 31%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-12-13T23:41:42"
   },
   {
     "id": "Form-Adjusted Order::277857::297980",
@@ -111857,8 +111905,9 @@
     "horse": "Emidio Pepe(FR)",
     "detail": "blended score 1.0 \u00b7 win prob 31%",
     "logged_at": "2026-12-11T01:22:05",
-    "status": "pending",
-    "actual_position": null
+    "status": "miss",
+    "actual_position": 6,
+    "verified_at": "2026-12-13T23:41:42"
   },
   {
     "id": "Market Favorite::277858::259155",
