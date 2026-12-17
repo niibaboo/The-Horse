@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>UK/Ireland Horse Racing</title></head>
 <body style="background:#0f0a08;color:#e8dcd0;font-family:Arial;padding:12px;max-width:600px;margin:auto">
 <h2 style="text-align:center;color:#7dd3a8">🐎 UK/Ireland Racing</h2>
-<p style="text-align:center;color:#998;font-size:11px">De-vigged market consensus + recency-weighted form · 16 Dec 18:46</p>
+<p style="text-align:center;color:#998;font-size:11px">De-vigged market consensus + recency-weighted form · 17 Dec 14:58</p>
 <p style="text-align:center;margin-bottom:16px"><a href="horse_racing_predictions.csv" download style="background:#2a201a;border:1px solid #443;color:white;padding:8px 14px;border-radius:8px;text-decoration:none;font-size:13px">⬇ Download CSV</a></p>
 <p style="text-align:center;margin-bottom:16px"><a href="results/index.html" style="color:#ff9a2e;text-decoration:none;font-size:12px">📊 Results Tracker</a></p>
 
@@ -28,10 +28,874 @@
 </div>
 
 
+<div style="background:#14261a;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #2a4a34">
+  <div style="font-size:14px;font-weight:bold;margin-bottom:10px">🎯 Market Favorites Builder</div>
+  <div style="font-size:11px;color:#8ba;margin-bottom:10px">
+    Each leg is the genuine de-vigged (margin-removed) market-consensus favorite for that race --
+    this is real, accurately-relayed market data, not an independent prediction. Odds move right up
+    to post time, so treat "best odds" as a snapshot, not guaranteed.
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+    <label style="font-size:12px;color:#8ba">Min probability:</label>
+    <input id="minProb" type="number" step="1" min="0" max="100" value="30"
+      style="width:60px;background:#0a1710;border:1px solid #2a4a34;color:white;border-radius:6px;padding:6px 8px;font-size:13px">
+    <button onclick="buildFavorites()"
+      style="background:#2a7d4a;border:none;color:white;padding:7px 14px;border-radius:6px;font-size:13px;cursor:pointer">
+      Build
+    </button>
+  </div>
+  <div id="builderResult" style="font-size:12px;color:#8ba"></div>
+</div>
+<script>
+const LEGS = [{"match": "Catterick Bridge 15:04", "subject": "Twilight Veil(IRE)", "market": "Twilight Veil(IRE) to Win", "prob": 27, "category": "Market Favorite", "detail": "RACING AGAIN 28th DECEMBER OPEN NATIONAL HUNT FLAT (5) \u00b7 jockey Harry Brown \u00b7 best odds 3.25", "history": null, "hit_rate": null}, {"match": "Chelmsford City 17:00", "subject": "Urumita(IRE)", "market": "Urumita(IRE) to Win", "prob": 46, "category": "Market Favorite", "detail": "ALL-WEATHER CHAMPIONSHIPS NURSERY HANDICAP (5) \u00b7 jockey Sean Levey \u00b7 best odds 2.0", "history": null, "hit_rate": null}, {"match": "Chelmsford City 17:30", "subject": "Shiyam", "market": "Shiyam to Win", "prob": 50, "category": "Market Favorite", "detail": "AWC FINALS DAY AT NEWCASTLE 26th MARCH EBF \"CONFINED\" NOVICE STAKES (3) \u00b7 jockey Robert Havlin \u00b7 best odds 1.67", "history": null, "hit_rate": null}, {"match": "Chelmsford City 18:00", "subject": "Ezz Al Leith(IRE)", "market": "Ezz Al Leith(IRE) to Win", "prob": 51, "category": "Market Favorite", "detail": "AWC SEASON 14 RESTRICTED NOVICE STAKES (4) \u00b7 jockey Clifford Lee \u00b7 best odds 1.67", "history": null, "hit_rate": null}, {"match": "Chelmsford City 18:30", "subject": "El Presidente", "market": "El Presidente to Win", "prob": 24, "category": "Market Favorite", "detail": "CHELMSFORD NOW INCLUDED IN ARC \u00a31M BONUS HANDICAP (4) \u00b7 jockey Rhys Clutterbuck \u00b7 best odds 3.75", "history": null, "hit_rate": null}, {"match": "Chelmsford City 19:00", "subject": "Head For Freedom", "market": "Head For Freedom to Win", "prob": 54, "category": "Market Favorite", "detail": "ARC ALL WEATHER BONUS HANDICAP (5) \u00b7 jockey Joanna Mason \u00b7 best odds 1.67", "history": null, "hit_rate": null}, {"match": "Chelmsford City 19:30", "subject": "Red Hat Eagle", "market": "Red Hat Eagle to Win", "prob": 27, "category": "Market Favorite", "detail": "MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5) \u00b7 jockey Jason Watson \u00b7 best odds 3.25", "history": null, "hit_rate": null}, {"match": "Chelmsford City 20:00", "subject": "Rebel Path(FR)", "market": "Rebel Path(FR) to Win", "prob": 32, "category": "Market Favorite", "detail": "MAKE THE MOVE TO MIDNITE HANDICAP (6) \u00b7 jockey Olivia Haines \u00b7 best odds 2.63", "history": null, "hit_rate": null}, {"match": "Chelmsford City 20:30", "subject": "Exotic Baby", "market": "Exotic Baby to Win", "prob": 32, "category": "Market Favorite", "detail": "MIDNITE IT S ACTUALLY PRETTY GOOD HANDICAP (5) \u00b7 jockey Edward Greatrex \u00b7 best odds 2.63", "history": null, "hit_rate": null}, {"match": "Exeter 14:45", "subject": "Universal Secret(IRE)", "market": "Universal Secret(IRE) to Win", "prob": 28, "category": "Market Favorite", "detail": "PRICEDUP BOOSTS AND BOG HANDICAP CHASE (5) \u00b7 jockey Robert Dunne \u00b7 best odds 3.25", "history": null, "hit_rate": null}, {"match": "Exeter 15:15", "subject": "La Trinite", "market": "La Trinite to Win", "prob": 38, "category": "Market Favorite", "detail": "THE PASSAGE HOUSE INN, TOPSHAM MARES HANDICAP HURDLE (Qualifier) (4) \u00b7 jockey Jack Quinlan \u00b7 best odds 2.5", "history": null, "hit_rate": null}, {"match": "Exeter 15:45", "subject": "Bredon Hill Dart", "market": "Bredon Hill Dart to Win", "prob": 21, "category": "Market Favorite", "detail": "CORINTHIAN SPIRIT AMATEUR RIDERS HANDICAP HURDLE (5) \u00b7 jockey Mr Hugo Hunt \u00b7 best odds 4.33", "history": null, "hit_rate": null}, {"match": "Ffos Las 14:51", "subject": "Seventeenothree(IRE)", "market": "Seventeenothree(IRE) to Win", "prob": 25, "category": "Market Favorite", "detail": "MICKEY BOWEN RACING MARES HANDICAP HURDLE (5) \u00b7 jockey Ben Jones \u00b7 best odds 3.25", "history": null, "hit_rate": null}, {"match": "Ffos Las 15:21", "subject": "Posh Park(IRE)", "market": "Posh Park(IRE) to Win", "prob": 28, "category": "Market Favorite", "detail": "ADEPT GRP CABINETS NEWCOMERS NATIONAL HUNT FLAT (5) \u00b7 jockey Harry Skelton \u00b7 best odds 3.0", "history": null, "hit_rate": null}, {"match": "Lingfield Park 15:10", "subject": "Roman Spring(IRE)", "market": "Roman Spring(IRE) to Win", "prob": 28, "category": "Market Favorite", "detail": "MIDNITE BUILT DIFFERENT HANDICAP (6) \u00b7 jockey Billy Loughnane \u00b7 best odds 3.13", "history": null, "hit_rate": null}, {"match": "Punchestown 14:57", "subject": "Jonzac(FR)", "market": "Jonzac(FR) to Win", "prob": 23, "category": "Market Favorite", "detail": "MATCHBOOK BETTING EXCHANGE HANDICAP HURDLE \u00b7 jockey Reserve \u00b7 best odds 3.0", "history": null, "hit_rate": null}, {"match": "Punchestown 15:27", "subject": "Airforce Marshal(IRE)", "market": "Airforce Marshal(IRE) to Win", "prob": 50, "category": "Market Favorite", "detail": "MERRY CHRISTMAS FROM ALL AT MATCHBOOK I.N.H. FLAT \u00b7 jockey Mr J. Dunne \u00b7 best odds 1.73", "history": null, "hit_rate": null}];
+function buildFavorites() {
+  const minProb = parseInt(document.getElementById('minProb').value) || 0;
+  const chosen = LEGS.filter(l => l.prob >= minProb).sort((a,b) => b.prob - a.prob);
+  const el = document.getElementById('builderResult');
+  if (!chosen.length) { el.innerHTML = 'No favorites clear that probability threshold today.'; return; }
+  const rows = chosen.map(l =>
+    `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #2a4a34">
+       <span>${l.match}<br><span style="color:#7ed3a8">${l.market}</span>
+       ${l.detail ? `<br><span style="color:#668;font-size:10px">${l.detail}</span>` : ''}</span>
+       <span style="color:#ffeb3b;font-weight:bold">${l.prob}%</span>
+     </div>`
+  ).join('');
+  el.innerHTML = `<div style="color:white;font-size:13px;margin-bottom:6px">${chosen.length} favorite(s)</div>${rows}`;
+}
+buildFavorites();
+</script>
 
-
-
-<p style="text-align:center;color:#998">No usable races today.</p>
+<div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:14px;font-weight:bold;margin-bottom:6px">🎯 Each-Way Picks</div>
+  <div style="font-size:11px;color:#998;margin-bottom:10px">
+    Ranked by PLACE probability (via Harville's formula, 1973 -- an established method that extends
+    win probabilities into place chances, not an invented one), not win probability -- this is
+    deliberately a different list from Market Favorites above. Place terms shown are the STANDARD UK
+    default for that field size; individual bookmakers sometimes run promotional extra-places offers
+    this can't see. Harville's formula is a genuine approximation with a known mild bias for long-shots
+    in big fields -- treat as a strong lead, not a certainty, especially with no backtested track
+    record yet for this project.
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Ezz Al Leith(IRE)</b><br><span style="color:#998">Chelmsford City 18:00 · AWC SEASON 14 RESTRICTED NOVICE STAKES (4)</span><br><span style="color:#998">Clifford Lee · 10 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 93%</span><br><span style="color:#998">win 51% · place odds 1.17 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Shiyam</b><br><span style="color:#998">Chelmsford City 17:30 · AWC FINALS DAY AT NEWCASTLE 26th MARCH EBF "CONFINED" NOVICE STAKES (3)</span><br><span style="color:#998">Robert Havlin · 9 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 92%</span><br><span style="color:#998">win 50% · place odds 1.17 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Head For Freedom</b><br><span style="color:#998">Chelmsford City 19:00 · ARC ALL WEATHER BONUS HANDICAP (5)</span><br><span style="color:#998">Joanna Mason · 6 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 86%</span><br><span style="color:#998">win 54% · place odds 1.17 (1/4, top 2)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Airforce Marshal(IRE)</b><br><span style="color:#998">Punchestown 15:27 · MERRY CHRISTMAS FROM ALL AT MATCHBOOK I.N.H. FLAT</span><br><span style="color:#998">Mr J. Dunne · 7 runners · jumps</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 79%</span><br><span style="color:#998">win 50% · place odds 1.18 (1/4, top 2)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Exotic Baby</b><br><span style="color:#998">Chelmsford City 20:30 · MIDNITE IT S ACTUALLY PRETTY GOOD HANDICAP (5)</span><br><span style="color:#998">Edward Greatrex · 10 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 78%</span><br><span style="color:#998">win 32% · place odds 1.41 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Rebel Path(FR)</b><br><span style="color:#998">Chelmsford City 20:00 · MAKE THE MOVE TO MIDNITE HANDICAP (6)</span><br><span style="color:#998">Olivia Haines · 10 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 77%</span><br><span style="color:#998">win 32% · place odds 1.41 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Train In Vain</b><br><span style="color:#998">Chelmsford City 20:30 · MIDNITE IT S ACTUALLY PRETTY GOOD HANDICAP (5)</span><br><span style="color:#998">Hector Crouch · 10 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 73%</span><br><span style="color:#998">win 28% · place odds 1.5 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Stellar Vision</b><br><span style="color:#998">Chelmsford City 19:00 · ARC ALL WEATHER BONUS HANDICAP (5)</span><br><span style="color:#998">Marco Ghiani · 6 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 70%</span><br><span style="color:#998">win 30% · place odds 1.5 (1/4, top 2)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Jonzac(FR)</b><br><span style="color:#998">Punchestown 14:57 · MATCHBOOK BETTING EXCHANGE HANDICAP HURDLE</span><br><span style="color:#998">Reserve · 21 runners · jumps</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 69%</span><br><span style="color:#998">win 23% · place odds 1.5 (1/4, top 4)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Shalaa Asker</b><br><span style="color:#998">Chelmsford City 20:00 · MAKE THE MOVE TO MIDNITE HANDICAP (6)</span><br><span style="color:#998">David Egan · 10 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 69%</span><br><span style="color:#998">win 25% · place odds 1.56 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Roman Spring(IRE)</b><br><span style="color:#998">Lingfield Park 15:10 · MIDNITE BUILT DIFFERENT HANDICAP (6)</span><br><span style="color:#998">Billy Loughnane · 10 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 68%</span><br><span style="color:#998">win 28% · place odds 1.53 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Posh Park(IRE)</b><br><span style="color:#998">Ffos Las 15:21 · ADEPT GRP CABINETS NEWCOMERS NATIONAL HUNT FLAT (5)</span><br><span style="color:#998">Harry Skelton · 14 runners · jumps</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 67%</span><br><span style="color:#998">win 28% · place odds 1.4 (1/5, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Berkshire Dream</b><br><span style="color:#998">Chelmsford City 17:30 · AWC FINALS DAY AT NEWCASTLE 26th MARCH EBF "CONFINED" NOVICE STAKES (3)</span><br><span style="color:#998">Jason Watson · 9 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 66%</span><br><span style="color:#998">win 18% · place odds 1.88 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Milky Way Kid</b><br><span style="color:#998">Chelmsford City 18:00 · AWC SEASON 14 RESTRICTED NOVICE STAKES (4)</span><br><span style="color:#998">Marco Ghiani · 10 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 66%</span><br><span style="color:#998">win 18% · place odds 1.88 (1/4, top 3)</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>El Presidente</b><br><span style="color:#998">Chelmsford City 18:30 · CHELMSFORD NOW INCLUDED IN ARC £1M BONUS HANDICAP (4)</span><br><span style="color:#998">Rhys Clutterbuck · 8 runners</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">place 64%</span><br><span style="color:#998">win 24% · place odds 1.69 (1/4, top 3)</span></div>
+</div>
+</div>
+<div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:14px;font-weight:bold;margin-bottom:6px">📊 Recent Form Leaders</div>
+  <div style="font-size:11px;color:#998;margin-bottom:10px">
+    Raw recency-weighted form screen -- ranks 1st or 2nd in their own field by recent finishing
+    positions. NOT a probability and NOT market-adjusted -- a horse can show up here and still be a
+    long shot if the market disagrees. Cross-check against the Market Favorites panel above.
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Ezz Al Leith(IRE)</b><br><span style="color:#998">Chelmsford City 18:00 · AWC SEASON 14 RESTRICTED NOVICE STAKES (4)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 1</span><br><span style="color:#998">rank 1/10</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Solar Major(IRE)</b><br><span style="color:#998">Chelmsford City 18:00 · AWC SEASON 14 RESTRICTED NOVICE STAKES (4)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 1</span><br><span style="color:#998">rank 2/10</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Head For Freedom</b><br><span style="color:#998">Chelmsford City 19:00 · ARC ALL WEATHER BONUS HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 45882211</span><br><span style="color:#998">rank 1/6</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>El Presidente</b><br><span style="color:#998">Chelmsford City 18:30 · CHELMSFORD NOW INCLUDED IN ARC £1M BONUS HANDICAP (4)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 421</span><br><span style="color:#998">rank 1/8</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Berkshire Dream</b><br><span style="color:#998">Chelmsford City 17:30 · AWC FINALS DAY AT NEWCASTLE 26th MARCH EBF "CONFINED" NOVICE STAKES (3)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 81</span><br><span style="color:#998">rank 1/9</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Exotic Baby</b><br><span style="color:#998">Chelmsford City 20:30 · MIDNITE IT S ACTUALLY PRETTY GOOD HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 57093511</span><br><span style="color:#998">rank 1/10</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Red Hat Eagle</b><br><span style="color:#998">Chelmsford City 19:30 · MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 23523212</span><br><span style="color:#998">rank 1/7</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Terry O</b><br><span style="color:#998">Chelmsford City 17:00 · ALL-WEATHER CHAMPIONSHIPS NURSERY HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 45321</span><br><span style="color:#998">rank 1/4</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Berry Edge(IRE)</b><br><span style="color:#998">Exeter 15:45 · CORINTHIAN SPIRIT AMATEUR RIDERS HANDICAP HURDLE (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 5313-2142</span><br><span style="color:#998">rank 1/8</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Melodys Encore(IRE)</b><br><span style="color:#998">Catterick Bridge 15:04 · RACING AGAIN 28th DECEMBER OPEN NATIONAL HUNT FLAT (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 2</span><br><span style="color:#998">rank 1/7</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Shiyam</b><br><span style="color:#998">Chelmsford City 17:30 · AWC FINALS DAY AT NEWCASTLE 26th MARCH EBF "CONFINED" NOVICE STAKES (3)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 2</span><br><span style="color:#998">rank 2/9</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Urumita(IRE)</b><br><span style="color:#998">Chelmsford City 17:00 · ALL-WEATHER CHAMPIONSHIPS NURSERY HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 452132</span><br><span style="color:#998">rank 2/4</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Tudorista(IRE)</b><br><span style="color:#998">Punchestown 14:57 · MATCHBOOK BETTING EXCHANGE HANDICAP HURDLE</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form P0523371</span><br><span style="color:#998">rank 1/21</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Stock Market</b><br><span style="color:#998">Lingfield Park 15:10 · MIDNITE BUILT DIFFERENT HANDICAP (6)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 53302541</span><br><span style="color:#998">rank 1/10</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Roman Spring(IRE)</b><br><span style="color:#998">Lingfield Park 15:10 · MIDNITE BUILT DIFFERENT HANDICAP (6)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 21161572</span><br><span style="color:#998">rank 2/10</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Meet Me In Meraki</b><br><span style="color:#998">Chelmsford City 20:30 · MIDNITE IT S ACTUALLY PRETTY GOOD HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 32521178</span><br><span style="color:#998">rank 2/10</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Bredon Hill Dart</b><br><span style="color:#998">Exeter 15:45 · CORINTHIAN SPIRIT AMATEUR RIDERS HANDICAP HURDLE (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 44143PP-1</span><br><span style="color:#998">rank 2/8</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Dark Side Thunder</b><br><span style="color:#998">Chelmsford City 19:30 · MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 25382091</span><br><span style="color:#998">rank 2/7</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Universal Secret(IRE)</b><br><span style="color:#998">Exeter 14:45 · PRICEDUP BOOSTS AND BOG HANDICAP CHASE (5)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 43/PP12-42</span><br><span style="color:#998">rank 1/7</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Missmisfortune(IRE)</b><br><span style="color:#998">Chelmsford City 18:30 · CHELMSFORD NOW INCLUDED IN ARC £1M BONUS HANDICAP (4)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 35415</span><br><span style="color:#998">rank 2/8</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Shalaa Asker</b><br><span style="color:#998">Chelmsford City 20:00 · MAKE THE MOVE TO MIDNITE HANDICAP (6)</span></div>
+  <div style="text-align:right"><span style="color:#7dd3a8;font-weight:bold">form 22661423</span><br><span style="color:#998">rank 1/10</span></div>
+</div>
+</div>
+<div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:14px;font-weight:bold;margin-bottom:6px">🔎 Form/Market Gap</div>
+  <div style="font-size:11px;color:#998;margin-bottom:10px">
+    Horses whose recent-FORM rank sits notably ahead of where the MARKET currently prices them.
+    This is a discrepancy-spotter, not a validated edge -- there's no backtested track record yet
+    for whether this gap actually predicts anything. Treat as a lead worth a closer look, not a bet
+    on its own.
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Berry Edge(IRE)</b><br><span style="color:#998">Exeter 15:45 · CORINTHIAN SPIRIT AMATEUR RIDERS HANDICAP HURDLE (5)</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #1 · market #5</span><br><span style="color:#998">best odds 7.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Tudorista(IRE)</b><br><span style="color:#998">Punchestown 14:57 · MATCHBOOK BETTING EXCHANGE HANDICAP HURDLE</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #1 · market #5</span><br><span style="color:#998">best odds 9.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Kiki K</b><br><span style="color:#998">Catterick Bridge 15:04 · RACING AGAIN 28th DECEMBER OPEN NATIONAL HUNT FLAT (5)</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #2 · market #6</span><br><span style="color:#998">best odds 29.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Missmisfortune(IRE)</b><br><span style="color:#998">Chelmsford City 18:30 · CHELMSFORD NOW INCLUDED IN ARC £1M BONUS HANDICAP (4)</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #2 · market #8</span><br><span style="color:#998">best odds 21.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Carefree Dream</b><br><span style="color:#998">Chelmsford City 19:00 · ARC ALL WEATHER BONUS HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #2 · market #4</span><br><span style="color:#998">best odds 19.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Dark Side Thunder</b><br><span style="color:#998">Chelmsford City 19:30 · MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #2 · market #4</span><br><span style="color:#998">best odds 6.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Meet Me In Meraki</b><br><span style="color:#998">Chelmsford City 20:30 · MIDNITE IT S ACTUALLY PRETTY GOOD HANDICAP (5)</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #2 · market #9</span><br><span style="color:#998">best odds 41.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Lelant(IRE)</b><br><span style="color:#998">Exeter 14:45 · PRICEDUP BOOSTS AND BOG HANDICAP CHASE (5)</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #2 · market #5</span><br><span style="color:#998">best odds 21.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px solid #3a2a20">
+  <div><b>Stamina Chope(FR)</b><br><span style="color:#998">Ffos Las 14:51 · MICKEY BOWEN RACING MARES HANDICAP HURDLE (5)</span></div>
+  <div style="text-align:right"><span style="color:#ff9a2e;font-weight:bold">form #2 · market #5</span><br><span style="color:#998">best odds 9.0</span></div>
+</div>
+</div>
+<div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Catterick Bridge 15:04 · Good (Good To Firm in places) · 1m7f · E/W 4, top 2</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">RACING AGAIN 28th DECEMBER OPEN NATIONAL HUNT FLAT (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Twilight Veil(IRE) (27%) &nbsp;·&nbsp; <b>2.</b> Melodys Encore(IRE) (25%) &nbsp;·&nbsp; <b>3.</b> Knowonelikesus (22%) &nbsp;·&nbsp; <b>4.</b> A Deeper Love(IRE) (18%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Melodys Encore(IRE) &nbsp;·&nbsp; <b>2.</b> Knowonelikesus &nbsp;·&nbsp; <b>3.</b> Kiki K &nbsp;·&nbsp; <b>4.</b> Unbroken Spirit(IRE)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>A Deeper Love(IRE)</b><br><span style="color:#998">Brian Hughes · Phillip Makin</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 18%</span> <span style="color:#7dd3a8;font-weight:bold">place 38%</span><br><span style="color:#998">form - · odds 5.0/2.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Comfort Star</b><br><span style="color:#998">Joshua Thompson · David Thompson</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 2%</span><br><span style="color:#998">form - · odds 101.0/26.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Knowonelikesus</b><br><span style="color:#998">Harry Reed · Nick Scholfield</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 22%</span> <span style="color:#7dd3a8;font-weight:bold">place 44%</span><br><span style="color:#998">form 4 · odds 4.0/1.75</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Twilight Veil(IRE)</b><br><span style="color:#998">Harry Brown · Donald Mccain</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 27%</span> <span style="color:#7dd3a8;font-weight:bold">place 52%</span><br><span style="color:#998">form - · odds 3.25/1.56</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Unbroken Spirit(IRE)</b><br><span style="color:#998">Luke Scott · Dr Richard Newland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form 4 · odds 26.0/7.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Kiki K</b><br><span style="color:#998">Joe Williamson · Philip Kirby</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 7%</span><br><span style="color:#998">form 34 · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Melodys Encore(IRE)</b><br><span style="color:#998">Harry Atkins · Dan Skelton</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 25%</span> <span style="color:#7dd3a8;font-weight:bold">place 49%</span><br><span style="color:#998">form 2 · odds 3.5/1.62</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Chelmsford City 17:00 · Standard · 5f · win only (< 5 runners)</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">ALL-WEATHER CHAMPIONSHIPS NURSERY HANDICAP (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Urumita(IRE) (46%) &nbsp;·&nbsp; <b>2.</b> Terry O (20%) &nbsp;·&nbsp; <b>3.</b> Quantum Swift (18%) &nbsp;·&nbsp; <b>4.</b> Naval Cop (16%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Urumita(IRE) &nbsp;·&nbsp; <b>2.</b> Terry O &nbsp;·&nbsp; <b>3.</b> Quantum Swift &nbsp;·&nbsp; <b>4.</b> Naval Cop
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Urumita(IRE)</b><br><span style="color:#998">Sean Levey · Richard Hannon</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 46%</span> <span style="color:#7dd3a8;font-weight:bold">place -</span><br><span style="color:#998">form 452132 · odds 2.0/-</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Quantum Swift</b><br><span style="color:#998">Clifford Lee · Richard Hannon</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 18%</span> <span style="color:#7dd3a8;font-weight:bold">place -</span><br><span style="color:#998">form 25413 · odds 5.5/-</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Terry O</b><br><span style="color:#998">Tom Eaves · Jim &amp; Suzi Best</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 20%</span> <span style="color:#7dd3a8;font-weight:bold">place -</span><br><span style="color:#998">form 45321 · odds 5.0/-</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Naval Cop</b><br><span style="color:#998">Marco Ghiani · Dylan Cunha</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 16%</span> <span style="color:#7dd3a8;font-weight:bold">place -</span><br><span style="color:#998">form 65137016 · odds 5.5/-</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Chelmsford City 17:30 · Standard · 7f · E/W 4, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">AWC FINALS DAY AT NEWCASTLE 26th MARCH EBF "CONFINED" NOVICE STAKES (3)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Shiyam (50%) &nbsp;·&nbsp; <b>2.</b> Berkshire Dream (18%) &nbsp;·&nbsp; <b>3.</b> Frankenstyne (13%) &nbsp;·&nbsp; <b>4.</b> Synchronistic(USA) (6%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Shiyam &nbsp;·&nbsp; <b>2.</b> Berkshire Dream &nbsp;·&nbsp; <b>3.</b> Frankenstyne &nbsp;·&nbsp; <b>4.</b> Third Chapter(AUS)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Berkshire Dream</b><br><span style="color:#998">Jason Watson · Andrew Balding</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 18%</span> <span style="color:#7dd3a8;font-weight:bold">place 66%</span><br><span style="color:#998">form 81 · odds 4.5/1.88</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Frankenstyne</b><br><span style="color:#998">George Bass · Jack Channon</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 13%</span> <span style="color:#7dd3a8;font-weight:bold">place 52%</span><br><span style="color:#998">form 7 · odds 7.0/2.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Global Twilight</b><br><span style="color:#998">Paddy Bradley · Charlie Fellowes</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 4%</span><br><span style="color:#998">form 07 · odds 101.0/26.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Haunting(IRE)</b><br><span style="color:#998">David Egan · Richard Hughes</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form 0 · odds 51.0/13.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Savingprivateparry</b><br><span style="color:#998">Jack Doughty · Peter Chapple-hyam</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 12%</span><br><span style="color:#998">form 57 · odds 34.0/9.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Shiyam</b><br><span style="color:#998">Robert Havlin · John &amp; Thady Gosden</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 50%</span> <span style="color:#7dd3a8;font-weight:bold">place 92%</span><br><span style="color:#998">form 2 · odds 1.67/1.17</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Simply George</b><br><span style="color:#998">Marco Ghiani · Marco Botti</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 9%</span><br><span style="color:#998">form 97 · odds 51.0/13.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Synchronistic(USA)</b><br><span style="color:#998">Sean Levey · Richard Hannon</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 6%</span> <span style="color:#7dd3a8;font-weight:bold">place 29%</span><br><span style="color:#998">form 6 · odds 13.0/4.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Third Chapter(AUS)</b><br><span style="color:#998">Hector Crouch · William Haggas</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 6%</span> <span style="color:#7dd3a8;font-weight:bold">place 29%</span><br><span style="color:#998">form 5 · odds 15.0/4.5</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Chelmsford City 18:00 · Standard · 7f · E/W 4, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">AWC SEASON 14 RESTRICTED NOVICE STAKES (4)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Ezz Al Leith(IRE) (51%) &nbsp;·&nbsp; <b>2.</b> Milky Way Kid (18%) &nbsp;·&nbsp; <b>3.</b> Solar Major(IRE) (14%) &nbsp;·&nbsp; <b>4.</b> Chedi(IRE) (5%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Ezz Al Leith(IRE) &nbsp;·&nbsp; <b>2.</b> Solar Major(IRE) &nbsp;·&nbsp; <b>3.</b> Voyager One(IRE) &nbsp;·&nbsp; <b>4.</b> Good Bye Girl(IRE)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Ezz Al Leith(IRE)</b><br><span style="color:#998">Clifford Lee · K. R. Burke</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 51%</span> <span style="color:#7dd3a8;font-weight:bold">place 93%</span><br><span style="color:#998">form 1 · odds 1.67/1.17</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>10. <b>Voyager One(IRE)</b><br><span style="color:#998">David Egan · Michael Bell</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 14%</span><br><span style="color:#998">form 54 · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Solar Major(IRE)</b><br><span style="color:#998">Lewis Edmunds · Roger Teal</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 14%</span> <span style="color:#7dd3a8;font-weight:bold">place 56%</span><br><span style="color:#998">form 1 · odds 6.0/2.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Chedi(IRE)</b><br><span style="color:#998">Paddy Bradley · Charlie Fellowes</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 5%</span> <span style="color:#7dd3a8;font-weight:bold">place 25%</span><br><span style="color:#998">form - · odds 15.0/4.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Son Of Vega(IRE)</b><br><span style="color:#998">Hector Crouch · David Simcock</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 16%</span><br><span style="color:#998">form 66 · odds 26.0/7.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>True Knight(IRE)</b><br><span style="color:#998">Edward Greatrex · Ed Dunlop</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 7%</span><br><span style="color:#998">form 78 · odds 67.0/17.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Milky Way Kid</b><br><span style="color:#998">Marco Ghiani · Marco Botti</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 18%</span> <span style="color:#7dd3a8;font-weight:bold">place 66%</span><br><span style="color:#998">form - · odds 4.5/1.88</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Good Bye Girl(IRE)</b><br><span style="color:#998">Jack Callan · George Boughey</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 15%</span><br><span style="color:#998">form 5 · odds 26.0/7.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Rosewood Boy</b><br><span style="color:#998">Kieran ONeill · Christine Dunnett</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 3%</span><br><span style="color:#998">form 7 · odds 151.0/38.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Sir Digsby(IRE)</b><br><span style="color:#998">Oliver Carmichael · Stephanie Cassidy</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 5%</span><br><span style="color:#998">form - · odds 81.0/21.0</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Chelmsford City 18:30 · Standard · 7f · E/W 4, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">CHELMSFORD NOW INCLUDED IN ARC £1M BONUS HANDICAP (4)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> El Presidente (24%) &nbsp;·&nbsp; <b>2.</b> Commander Of Life(IRE) (21%) &nbsp;·&nbsp; <b>3.</b> Reciprocated (19%) &nbsp;·&nbsp; <b>4.</b> Enricher(IRE) (15%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> El Presidente &nbsp;·&nbsp; <b>2.</b> Commander Of Life(IRE) &nbsp;·&nbsp; <b>3.</b> Reciprocated &nbsp;·&nbsp; <b>4.</b> Enricher(IRE)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>El Presidente</b><br><span style="color:#998">Rhys Clutterbuck · Jamie Moore &amp; Josh Moore</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 24%</span> <span style="color:#7dd3a8;font-weight:bold">place 64%</span><br><span style="color:#998">form 421 · odds 3.75/1.69</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Metaverse(IRE)</b><br><span style="color:#998">Sean Levey · David Menuisier</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 15%</span><br><span style="color:#998">form 9032-6370 · odds 21.0/6.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Missmisfortune(IRE)</b><br><span style="color:#998">Kieren Fox · Charlie Pike</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 15%</span><br><span style="color:#998">form 35415 · odds 21.0/6.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Bell Shot(IRE)</b><br><span style="color:#998">Robert Havlin · Michael Appleby</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 6%</span> <span style="color:#7dd3a8;font-weight:bold">place 23%</span><br><span style="color:#998">form 34202709 · odds 13.0/4.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Commander Of Life(IRE)</b><br><span style="color:#998">Edward Greatrex · Jessica Macey</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 21%</span> <span style="color:#7dd3a8;font-weight:bold">place 60%</span><br><span style="color:#998">form 54218032 · odds 4.0/1.75</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Enricher(IRE)</b><br><span style="color:#998">Lewis Edmunds · William Muir &amp; Chris Grassick</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 15%</span> <span style="color:#7dd3a8;font-weight:bold">place 46%</span><br><span style="color:#998">form 1-0996173 · odds 6.0/2.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Reciprocated</b><br><span style="color:#998">Hector Crouch · David Loughnane</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 19%</span> <span style="color:#7dd3a8;font-weight:bold">place 55%</span><br><span style="color:#998">form 00065255 · odds 4.5/1.88</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Kanishka(IRE)</b><br><span style="color:#998">Paddy Bradley · Adam Kirby</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 7%</span> <span style="color:#7dd3a8;font-weight:bold">place 23%</span><br><span style="color:#998">form 44360009 · odds 13.0/4.0</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Chelmsford City 19:00 · Standard · 6f · E/W 4, top 2</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">ARC ALL WEATHER BONUS HANDICAP (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Head For Freedom (54%) &nbsp;·&nbsp; <b>2.</b> Stellar Vision (30%) &nbsp;·&nbsp; <b>3.</b> Numero Vingt (6%) &nbsp;·&nbsp; <b>4.</b> Carefree Dream (5%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Head For Freedom &nbsp;·&nbsp; <b>2.</b> Stellar Vision &nbsp;·&nbsp; <b>3.</b> Carefree Dream &nbsp;·&nbsp; <b>4.</b> Numero Vingt
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Burdett Estate(IRE)</b><br><span style="color:#998">Jack Callan · Brian Toomey</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 7%</span><br><span style="color:#998">form 31-379009 · odds 34.0/9.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Stellar Vision</b><br><span style="color:#998">Marco Ghiani · Stuart Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 30%</span> <span style="color:#7dd3a8;font-weight:bold">place 70%</span><br><span style="color:#998">form 13006807 · odds 3.0/1.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Head For Freedom</b><br><span style="color:#998">Joanna Mason · Michael Appleby</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 54%</span> <span style="color:#7dd3a8;font-weight:bold">place 86%</span><br><span style="color:#998">form 45882211 · odds 1.67/1.17</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Numero Vingt</b><br><span style="color:#998">Taryn Langley · Robert Edwards</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 6%</span> <span style="color:#7dd3a8;font-weight:bold">place 17%</span><br><span style="color:#998">form 11607994 · odds 15.0/4.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Carefree Dream</b><br><span style="color:#998">David Egan · J. S. Moore</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 5%</span> <span style="color:#7dd3a8;font-weight:bold">place 14%</span><br><span style="color:#998">form 24640366 · odds 19.0/5.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Cosmic Bond</b><br><span style="color:#998">Faye McManoman · Derek Shaw</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 5%</span><br><span style="color:#998">form 688 · odds 51.0/13.5</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Chelmsford City 19:30 · Standard · 6f · E/W 4, top 2</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">MIDNITE A NEXT GENERATION BETTING APP HANDICAP (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Red Hat Eagle (27%) &nbsp;·&nbsp; <b>2.</b> Merrimack (16%) &nbsp;·&nbsp; <b>3.</b> Royal Accord (16%) &nbsp;·&nbsp; <b>4.</b> Dark Side Thunder (15%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Red Hat Eagle &nbsp;·&nbsp; <b>2.</b> Dark Side Thunder &nbsp;·&nbsp; <b>3.</b> Merrimack &nbsp;·&nbsp; <b>4.</b> Royal Accord
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Alondra</b><br><span style="color:#998">Kieran ONeill · Scott Dixon</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 8%</span> <span style="color:#7dd3a8;font-weight:bold">place 17%</span><br><span style="color:#998">form 5841072d7 · odds 11.0/3.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Alpine Girl(IRE)</b><br><span style="color:#998">Ryan Sexton · Julie Camacho</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 7%</span><br><span style="color:#998">form 131-96177 · odds 26.0/7.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Red Hat Eagle</b><br><span style="color:#998">Jason Watson · Michael Appleby</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 27%</span> <span style="color:#7dd3a8;font-weight:bold">place 50%</span><br><span style="color:#998">form 23523212 · odds 3.25/1.56</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Merrimack</b><br><span style="color:#998">Chloe Lyons · Stuart Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 16%</span> <span style="color:#7dd3a8;font-weight:bold">place 32%</span><br><span style="color:#998">form 23144672 · odds 5.5/2.12</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Royal Accord</b><br><span style="color:#998">Marco Ghiani · Peter Chapple-hyam</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 16%</span> <span style="color:#7dd3a8;font-weight:bold">place 32%</span><br><span style="color:#998">form 72-097310 · odds 6.0/2.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Dark Side Thunder</b><br><span style="color:#998">Lewis Edmunds · Jessica Macey</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 15%</span> <span style="color:#7dd3a8;font-weight:bold">place 31%</span><br><span style="color:#998">form 25382091 · odds 6.0/2.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Flag Carrier(IRE)</b><br><span style="color:#998">Jack Callan · Brian Toomey</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 15%</span> <span style="color:#7dd3a8;font-weight:bold">place 31%</span><br><span style="color:#998">form 246-61063 · odds 6.0/2.25</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Chelmsford City 20:00 · Standard · 5f · E/W 4, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">MAKE THE MOVE TO MIDNITE HANDICAP (6)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Rebel Path(FR) (32%) &nbsp;·&nbsp; <b>2.</b> Shalaa Asker (25%) &nbsp;·&nbsp; <b>3.</b> Albert Cee(FR) (12%) &nbsp;·&nbsp; <b>4.</b> Micks Spirit (8%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Rebel Path(FR) &nbsp;·&nbsp; <b>2.</b> Shalaa Asker &nbsp;·&nbsp; <b>3.</b> Albert Cee(FR) &nbsp;·&nbsp; <b>4.</b> Man On A Mission
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Level Up(IRE)</b><br><span style="color:#998">Tom Eaves · David Evans</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 8%</span> <span style="color:#7dd3a8;font-weight:bold">place 28%</span><br><span style="color:#998">form 71863867 · odds 11.0/3.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>10. <b>Poetic Jack</b><br><span style="color:#998">Kieran ONeill · Robert Cowell</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 11%</span><br><span style="color:#998">form 44866608 · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Shalaa Asker</b><br><span style="color:#998">David Egan · Charlie Wallis</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 25%</span> <span style="color:#7dd3a8;font-weight:bold">place 69%</span><br><span style="color:#998">form 22661423 · odds 3.25/1.56</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Micks Spirit</b><br><span style="color:#998">Sean Levey · Conrad Allen</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 8%</span> <span style="color:#7dd3a8;font-weight:bold">place 31%</span><br><span style="color:#998">form 61464665 · odds 10.0/3.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Rebel Path(FR)</b><br><span style="color:#998">Olivia Haines · Stuart Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 32%</span> <span style="color:#7dd3a8;font-weight:bold">place 77%</span><br><span style="color:#998">form 03818532 · odds 2.63/1.41</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Albert Cee(FR)</b><br><span style="color:#998">Alistair Rawlinson · P. Charalambous &amp; J. Clutterbuck</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 12%</span> <span style="color:#7dd3a8;font-weight:bold">place 41%</span><br><span style="color:#998">form 3-1246190 · odds 7.0/2.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Man On A Mission</b><br><span style="color:#998">Lewis Edmunds · P. Charalambous &amp; J. Clutterbuck</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 12%</span><br><span style="color:#998">form 52742197 · odds 26.0/7.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Buraback(IRE)</b><br><span style="color:#998">Faye McManoman · Derek Shaw</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 11%</span><br><span style="color:#998">form 4-8452276 · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Keskon(IRE)</b><br><span style="color:#998">Oliver Carmichael · P. Charalambous &amp; J. Clutterbuck</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 15%</span><br><span style="color:#998">form 0009-780 · odds 21.0/6.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Global Effort(IRE)</b><br><span style="color:#998">Connor Planas · Phil Mcentee</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 5%</span><br><span style="color:#998">form 8-7369888 · odds 67.0/17.5</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Chelmsford City 20:30 · Standard · 1m2f · E/W 4, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">MIDNITE IT S ACTUALLY PRETTY GOOD HANDICAP (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Exotic Baby (32%) &nbsp;·&nbsp; <b>2.</b> Train In Vain (28%) &nbsp;·&nbsp; <b>3.</b> Lucky Luna(IRE) (13%) &nbsp;·&nbsp; <b>4.</b> Solanna (10%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Exotic Baby &nbsp;·&nbsp; <b>2.</b> Train In Vain &nbsp;·&nbsp; <b>3.</b> Lucky Luna(IRE) &nbsp;·&nbsp; <b>4.</b> Solanna
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Exotic Baby</b><br><span style="color:#998">Edward Greatrex · Ian Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 32%</span> <span style="color:#7dd3a8;font-weight:bold">place 78%</span><br><span style="color:#998">form 57093511 · odds 2.63/1.41</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>10. <b>Expound</b><br><span style="color:#998">Grace McEntee · Phil Mcentee</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 10%</span><br><span style="color:#998">form 04748078 · odds 34.0/9.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Solanna</b><br><span style="color:#998">David Egan · John Butler</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 10%</span> <span style="color:#7dd3a8;font-weight:bold">place 36%</span><br><span style="color:#998">form 32165327 · odds 8.5/2.88</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Marhaba The Champ</b><br><span style="color:#998">Clifford Lee · Sophie Leech</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form 270-09R00 · odds 41.0/11.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Lucky Luna(IRE)</b><br><span style="color:#998">Sean Levey · Richard Hannon</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 13%</span> <span style="color:#7dd3a8;font-weight:bold">place 46%</span><br><span style="color:#998">form 61625982 · odds 6.5/2.38</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Romance Spirit(IRE)</b><br><span style="color:#998">Marco Ghiani · Marco Botti</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 15%</span><br><span style="color:#998">form 2420 · odds 21.0/6.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Look Back Smiling(IRE)</b><br><span style="color:#998">Alexandra Egan · Paddy Butler</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 12%</span><br><span style="color:#998">form 43763613 · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>City Of Kings</b><br><span style="color:#998">Ryan Kavanagh · Ian Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 12%</span><br><span style="color:#998">form 0090 · odds 26.0/7.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Train In Vain</b><br><span style="color:#998">Hector Crouch · Marco Botti</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 28%</span> <span style="color:#7dd3a8;font-weight:bold">place 73%</span><br><span style="color:#998">form 56592 · odds 3.0/1.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Meet Me In Meraki</b><br><span style="color:#998">Tom Eaves · David Evans</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form 32521178 · odds 41.0/11.0</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Exeter 14:45 · Good To Firm (Good in places) · 2m3f · E/W 4, top 2</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">PRICEDUP BOOSTS AND BOG HANDICAP CHASE (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Universal Secret(IRE) (28%) &nbsp;·&nbsp; <b>2.</b> Georges Street(IRE) (25%) &nbsp;·&nbsp; <b>3.</b> Rangatira Jack (23%) &nbsp;·&nbsp; <b>4.</b> Mountain Port(IRE) (12%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Universal Secret(IRE) &nbsp;·&nbsp; <b>2.</b> Rangatira Jack &nbsp;·&nbsp; <b>3.</b> Georges Street(IRE) &nbsp;·&nbsp; <b>4.</b> Mountain Port(IRE)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Lempire Vert(FR)</b><br><span style="color:#998">Caoilin Quinn · Sheila Lewis</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 9%</span><br><span style="color:#998">form F4P821-4P · odds 23.0/6.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Mountain Port(IRE)</b><br><span style="color:#998">Robbie David · Daisy Hitchins</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 12%</span> <span style="color:#7dd3a8;font-weight:bold">place 26%</span><br><span style="color:#998">form 0/0770-065 · odds 7.5/2.62</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Lelant(IRE)</b><br><span style="color:#998">Conor Ring · Mrs C. Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 10%</span><br><span style="color:#998">form 36/11P8-54 · odds 21.0/6.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Rangatira Jack</b><br><span style="color:#998">Sean Houlihan · Linda Blackford</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 23%</span> <span style="color:#7dd3a8;font-weight:bold">place 46%</span><br><span style="color:#998">form P673d-21F6 · odds 4.0/1.75</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Universal Secret(IRE)</b><br><span style="color:#998">Robert Dunne · Helen Nelmes</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 28%</span> <span style="color:#7dd3a8;font-weight:bold">place 53%</span><br><span style="color:#998">form 43/PP12-42 · odds 3.25/1.56</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Georges Street(IRE)</b><br><span style="color:#998">Chad Bament · Harry Ryall</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 25%</span> <span style="color:#7dd3a8;font-weight:bold">place 48%</span><br><span style="color:#998">form 559-62P · odds 3.75/1.69</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Senor Diaz(IRE)</b><br><span style="color:#998">James Best · Jimmy Frost</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form 48/PPP5-3P · odds 26.0/7.25</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Exeter 15:15 · Good To Firm (Good in places) · 2m5f · win only (< 5 runners)</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">THE PASSAGE HOUSE INN, TOPSHAM MARES HANDICAP HURDLE (Qualifier) (4)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> La Trinite (38%) &nbsp;·&nbsp; <b>2.</b> Livingonaprayer (23%) &nbsp;·&nbsp; <b>3.</b> Made U Blush (22%) &nbsp;·&nbsp; <b>4.</b> Queens Venture(IRE) (17%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> La Trinite &nbsp;·&nbsp; <b>2.</b> Made U Blush &nbsp;·&nbsp; <b>3.</b> Livingonaprayer &nbsp;·&nbsp; <b>4.</b> Queens Venture(IRE)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Livingonaprayer</b><br><span style="color:#998">Gavin Sheehan · Jamie Snowden</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 23%</span> <span style="color:#7dd3a8;font-weight:bold">place -</span><br><span style="color:#998">form 5/11P8-P · odds 4.0/-</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Made U Blush</b><br><span style="color:#998">Robert Dunne · Dan Skelton</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 22%</span> <span style="color:#7dd3a8;font-weight:bold">place -</span><br><span style="color:#998">form 3112-5F5 · odds 4.333/-</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Queens Venture(IRE)</b><br><span style="color:#998">Liam Harrison · Dean Summersby</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 17%</span> <span style="color:#7dd3a8;font-weight:bold">place -</span><br><span style="color:#998">form 13P-42256 · odds 5.5/-</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>La Trinite</b><br><span style="color:#998">Jack Quinlan · Neil King</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 38%</span> <span style="color:#7dd3a8;font-weight:bold">place -</span><br><span style="color:#998">form 362 · odds 2.5/-</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Exeter 15:45 · Good To Firm (Good in places) · 2m5f · E/W 5, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">CORINTHIAN SPIRIT AMATEUR RIDERS HANDICAP HURDLE (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Bredon Hill Dart (21%) &nbsp;·&nbsp; <b>2.</b> The Padster(FR) (19%) &nbsp;·&nbsp; <b>3.</b> Deauville Lady (14%) &nbsp;·&nbsp; <b>4.</b> Poets Muse(IRE) (14%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Bredon Hill Dart &nbsp;·&nbsp; <b>2.</b> The Padster(FR) &nbsp;·&nbsp; <b>3.</b> Berry Edge(IRE) &nbsp;·&nbsp; <b>4.</b> Deauville Lady
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Berry Edge(IRE)</b><br><span style="color:#998">Mr Harry Rimell · Dan Skelton</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 13%</span> <span style="color:#7dd3a8;font-weight:bold">place 40%</span><br><span style="color:#998">form 5313-2142 · odds 7.0/2.2</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Bredon Hill Dart</b><br><span style="color:#998">Mr Hugo Hunt · Susan Gardner</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 21%</span> <span style="color:#7dd3a8;font-weight:bold">place 58%</span><br><span style="color:#998">form 44143PP-1 · odds 4.33/1.67</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Western Soldier(GER)</b><br><span style="color:#998">Miss Milica Jovana Dusanovic · Seamus Mullins</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 10%</span> <span style="color:#7dd3a8;font-weight:bold">place 33%</span><br><span style="color:#998">form U-45P4542 · odds 8.5/2.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>The Padster(FR)</b><br><span style="color:#998">Miss Aimee Jones · Joe Tickle</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 19%</span> <span style="color:#7dd3a8;font-weight:bold">place 54%</span><br><span style="color:#998">form 404-24P33 · odds 4.5/1.7</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Poets Muse(IRE)</b><br><span style="color:#998">Mr Freddie Robson · Ian Chanin</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 14%</span> <span style="color:#7dd3a8;font-weight:bold">place 42%</span><br><span style="color:#998">form 02-7PF625 · odds 6.5/2.1</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Henry Box Brown(IRE)</b><br><span style="color:#998">Mr Graham Devitt · Mrs C. Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 6%</span> <span style="color:#7dd3a8;font-weight:bold">place 20%</span><br><span style="color:#998">form 46-U61636 · odds 15.0/3.8</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Deauville Lady</b><br><span style="color:#998">Miss Shannon Holmes · Nigel Hawke</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 14%</span> <span style="color:#7dd3a8;font-weight:bold">place 43%</span><br><span style="color:#998">form 6/0760-93 · odds 6.5/2.1</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Stopherandgo(IRE)</b><br><span style="color:#998">Miss Louise Chance · David Flood</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 10%</span><br><span style="color:#998">form 8PP9-8546 · odds 29.0/6.6</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Ffos Las 14:51 · Good To Soft (Soft in places) · 2m7f · E/W 5, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">MICKEY BOWEN RACING MARES HANDICAP HURDLE (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Seventeenothree(IRE) (25%) &nbsp;·&nbsp; <b>2.</b> Sweet Honey B(IRE) (18%) &nbsp;·&nbsp; <b>3.</b> Good Girl Rachel(IRE) (10%) &nbsp;·&nbsp; <b>4.</b> Jurassic Pet(IRE) (10%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Seventeenothree(IRE) &nbsp;·&nbsp; <b>2.</b> Sweet Honey B(IRE) &nbsp;·&nbsp; <b>3.</b> Stamina Chope(FR) &nbsp;·&nbsp; <b>4.</b> Good Girl Rachel(IRE)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Wheres Cato(IRE)</b><br><span style="color:#998">Adam Wedge · Mrs C. Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 12%</span><br><span style="color:#998">form 10123-54P · odds 23.0/5.4</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>10. <b>Good Girl Rachel(IRE)</b><br><span style="color:#998">Sam Twiston-davies · Ben Clarke</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 10%</span> <span style="color:#7dd3a8;font-weight:bold">place 33%</span><br><span style="color:#998">form 789-435 · odds 8.0/2.4</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>11. <b>Dawns Desire(IRE)</b><br><span style="color:#998">Harry Kimber · Max Comley</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 6%</span> <span style="color:#7dd3a8;font-weight:bold">place 21%</span><br><span style="color:#998">form F0/946438- · odds 13.0/3.4</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>12. <b>Elfride</b><br><span style="color:#998">Aamilah Aswat · Richard Phillips</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 6%</span><br><span style="color:#998">form 6P/P69P5-P · odds 51.0/11.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Jurassic Pet(IRE)</b><br><span style="color:#998">Miss Lily Bradstock · Sara Bradstock</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 10%</span> <span style="color:#7dd3a8;font-weight:bold">place 32%</span><br><span style="color:#998">form 430-76 · odds 8.5/2.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Sweet Honey B(IRE)</b><br><span style="color:#998">Ned Fox · Clive Boultbee-Brooks</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 18%</span> <span style="color:#7dd3a8;font-weight:bold">place 50%</span><br><span style="color:#998">form 56-066 · odds 5.0/1.8</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Nowherenearmilan(IRE)</b><br><span style="color:#998">Freddie Mitchell · Max Comley</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 10%</span><br><span style="color:#998">form 77358-0P · odds 29.0/6.6</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Seventeenothree(IRE)</b><br><span style="color:#998">Ben Jones · Kayley Woollacott</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 25%</span> <span style="color:#7dd3a8;font-weight:bold">place 63%</span><br><span style="color:#998">form 44086/69-1 · odds 3.25/1.45</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Stamina Chope(FR)</b><br><span style="color:#998">Lewis Saunders · Dave Roberts</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 9%</span> <span style="color:#7dd3a8;font-weight:bold">place 30%</span><br><span style="color:#998">form 13143-633 · odds 9.0/2.6</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Roberta Bishop</b><br><span style="color:#998">Shane Quinlan · Katy Price</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 9%</span><br><span style="color:#998">form 39058-0 · odds 34.0/7.6</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Paradise Park(IRE)</b><br><span style="color:#998">Tabitha Worsley · Thomas Faulkner</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 5%</span> <span style="color:#7dd3a8;font-weight:bold">place 18%</span><br><span style="color:#998">form 9/6972- · odds 15.0/3.8</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Totties Moon</b><br><span style="color:#998">Sean Bowen · Mickey Bowen</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 5%</span> <span style="color:#7dd3a8;font-weight:bold">place 17%</span><br><span style="color:#998">form 54880 · odds 21.0/5.0</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Ffos Las 15:21 · Good To Soft (Soft in places) · 1m7f · E/W 5, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">ADEPT GRP CABINETS NEWCOMERS NATIONAL HUNT FLAT (5)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Posh Park(IRE) (28%) &nbsp;·&nbsp; <b>2.</b> Mabels Dream(IRE) (15%) &nbsp;·&nbsp; <b>3.</b> Gunbarrell(IRE) (14%) &nbsp;·&nbsp; <b>4.</b> Swift Exit(IRE) (10%)
+</div>
+  
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Ask Ernie</b><br><span style="color:#998">Ned Fox · Venetia Williams</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 7%</span> <span style="color:#7dd3a8;font-weight:bold">place 22%</span><br><span style="color:#998">form - · odds 13.0/3.4</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>10. <b>Bluberry Tart(IRE)</b><br><span style="color:#998">James Bowen · Nicky Martin</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 13%</span><br><span style="color:#998">form - · odds 23.0/5.4</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>11. <b>El Fire Girl(IRE)</b><br><span style="color:#998">Kielan Woods · Debra Hamer</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 0%</span> <span style="color:#7dd3a8;font-weight:bold">place 2%</span><br><span style="color:#998">form - · odds 201.0/41.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>12. <b>Full Of Ambition</b><br><span style="color:#998">Bradley Harris · Neil Mulholland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 6%</span><br><span style="color:#998">form - · odds 51.0/11.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>13. <b>Past Midnight</b><br><span style="color:#998">Lorcan Williams · Jeremy Scott</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form - · odds 41.0/9.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>14. <b>Poetic Vision</b><br><span style="color:#998">Conor OFarrell · Neil Mulholland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 7%</span><br><span style="color:#998">form - · odds 41.0/9.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Baby Rhino(IRE)</b><br><span style="color:#998">Jamie Brace · Rebecca Curtis</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 14%</span><br><span style="color:#998">form - · odds 21.0/5.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Gunbarrell(IRE)</b><br><span style="color:#998">Sean Bowen · Olly Murphy</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 14%</span> <span style="color:#7dd3a8;font-weight:bold">place 44%</span><br><span style="color:#998">form - · odds 5.5/1.9</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Mabels Dream(IRE)</b><br><span style="color:#998">Sam Twiston-davies · Paul Nicholls</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 15%</span> <span style="color:#7dd3a8;font-weight:bold">place 46%</span><br><span style="color:#998">form - · odds 5.5/1.9</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Major Gold(FR)</b><br><span style="color:#998">Adam Wedge · Emma Lavelle</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 9%</span> <span style="color:#7dd3a8;font-weight:bold">place 30%</span><br><span style="color:#998">form - · odds 9.0/2.6</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Piran Moon</b><br><span style="color:#998">Lucy Gardner · Susan Gardner</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 4%</span><br><span style="color:#998">form - · odds 81.0/17.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Posh Park(IRE)</b><br><span style="color:#998">Harry Skelton · Dan Skelton</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 28%</span> <span style="color:#7dd3a8;font-weight:bold">place 67%</span><br><span style="color:#998">form - · odds 3.0/1.4</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Remcos Friend(IRE)</b><br><span style="color:#998">Nick Slatter · David Killahena &amp; Graeme McPherson</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form - · odds 34.0/7.6</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Swift Exit(IRE)</b><br><span style="color:#998">Rex Dingle · Anthony Honeyball</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 10%</span> <span style="color:#7dd3a8;font-weight:bold">place 31%</span><br><span style="color:#998">form - · odds 8.5/2.5</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Lingfield Park 15:10 · Standard · 6f · E/W 4, top 3</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">MIDNITE BUILT DIFFERENT HANDICAP (6)</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Roman Spring(IRE) (28%) &nbsp;·&nbsp; <b>2.</b> Stock Market (15%) &nbsp;·&nbsp; <b>3.</b> Henry Tudor (15%) &nbsp;·&nbsp; <b>4.</b> Barnsnape Boy (15%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Roman Spring(IRE) &nbsp;·&nbsp; <b>2.</b> Stock Market &nbsp;·&nbsp; <b>3.</b> Henry Tudor &nbsp;·&nbsp; <b>4.</b> Barnsnape Boy
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Stock Market</b><br><span style="color:#998">Darragh OSullivan · Tony Carroll</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 15%</span> <span style="color:#7dd3a8;font-weight:bold">place 46%</span><br><span style="color:#998">form 53302541 · odds 5.5/2.12</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>10. <b>Bluesy Moon</b><br><span style="color:#998">Gina Mangan · Michael Attwater</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 4%</span><br><span style="color:#998">form 84790-970 · odds 81.0/21.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Roman Spring(IRE)</b><br><span style="color:#998">Billy Loughnane · Rachel Cook &amp; John Bridger</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 28%</span> <span style="color:#7dd3a8;font-weight:bold">place 68%</span><br><span style="color:#998">form 21161572 · odds 3.13/1.53</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Whazzimo</b><br><span style="color:#998">George Wood · Robert Cowell</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 5%</span><br><span style="color:#998">form 59990 · odds 67.0/17.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Beach Partee</b><br><span style="color:#998">Christian Howarth · Scott Dixon</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 5%</span> <span style="color:#7dd3a8;font-weight:bold">place 17%</span><br><span style="color:#998">form 42304490 · odds 17.0/5.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Canderelly</b><br><span style="color:#998">Joey Haynes · Chelsea Banham</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 14%</span><br><span style="color:#998">form 0800- · odds 26.0/7.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Bungle Bay(IRE)</b><br><span style="color:#998">Joe Leavy · James Evans</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 10%</span> <span style="color:#7dd3a8;font-weight:bold">place 34%</span><br><span style="color:#998">form 58224385 · odds 8.0/2.75</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>7. <b>Mintana</b><br><span style="color:#998">Alfie Redman · James Evans</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 6%</span> <span style="color:#7dd3a8;font-weight:bold">place 22%</span><br><span style="color:#998">form 46362953 · odds 13.0/4.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Henry Tudor</b><br><span style="color:#998">Luke Morris · Mark Hoad</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 15%</span> <span style="color:#7dd3a8;font-weight:bold">place 45%</span><br><span style="color:#998">form 87343363 · odds 6.0/2.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Barnsnape Boy</b><br><span style="color:#998">Tyler Heard · Jim Boyle</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 15%</span> <span style="color:#7dd3a8;font-weight:bold">place 45%</span><br><span style="color:#998">form 44873874 · odds 6.0/2.25</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Punchestown 14:57 · Yielding To Soft · 2m3f · E/W 4, top 4</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">MATCHBOOK BETTING EXCHANGE HANDICAP HURDLE</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Jonzac(FR) (23%) &nbsp;·&nbsp; <b>2.</b> Comanche Moon(IRE) (13%) &nbsp;·&nbsp; <b>3.</b> Journey So Far(IRE) (7%) &nbsp;·&nbsp; <b>4.</b> Another Glendaars(IRE) (7%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Jonzac(FR) &nbsp;·&nbsp; <b>2.</b> Comanche Moon(IRE) &nbsp;·&nbsp; <b>3.</b> Tudorista(IRE) &nbsp;·&nbsp; <b>4.</b> Journey So Far(IRE)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Kalico Leader(IRE)</b><br><span style="color:#998">Mr F. R. Buckley · Edward Buckley, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 11%</span><br><span style="color:#998">form 5F34 · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>10. <b>Lady Cosmo(IRE)</b><br><span style="color:#998">M. J. Kenneally · R. P. Cody, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 5%</span> <span style="color:#7dd3a8;font-weight:bold">place 23%</span><br><span style="color:#998">form 68-03 · odds 15.0/4.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>11. <b>Jacenry(FR)</b><br><span style="color:#998">Alex Harvey · William Harvey, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 6%</span> <span style="color:#7dd3a8;font-weight:bold">place 27%</span><br><span style="color:#998">form FP/03 · odds 11.0/3.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>12. <b>Bayswater Bloom(IRE)</b><br><span style="color:#998">Philip Donovan · Miss Evanna McCutcheon, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 11%</span><br><span style="color:#998">form 687839U7 · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>13. <b>Menez Are(FR)</b><br><span style="color:#998">Phillip Enright · Paul John Gilligan, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 10%</span><br><span style="color:#998">form 086 · odds 34.0/9.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>14. <b>Portetta(IRE)</b><br><span style="color:#998">P. Hanlon · John Joseph Hanlon, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 6%</span><br><span style="color:#998">form P-06906U0 · odds 51.0/13.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>15. <b>Jennys Bar(IRE)</b><br><span style="color:#998">James Smith · T. Gibney, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 4%</span><br><span style="color:#998">form 5P-6 · odds 81.0/21.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>16. <b>Matcho Dagrostis(FR)</b><br><span style="color:#998">E. Staples · Paul Nolan, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 4%</span><br><span style="color:#998">form F-F000 · odds 81.0/21.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>17. <b>Walkmethroughit(IRE)</b><br><span style="color:#998">S. F. OKeeffe · Kieran Callaghan, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 9%</span><br><span style="color:#998">form 877PP-7P0 · odds 41.0/11.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>18. <b>Cappaho(IRE)</b><br><span style="color:#998">P. T. Smithers · David Harry Kelly, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form 9PP80- · odds 41.0/11.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Journey So Far(IRE)</b><br><span style="color:#998">Keith Donoghue · Gavin Patrick Cromwell, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 7%</span> <span style="color:#7dd3a8;font-weight:bold">place 31%</span><br><span style="color:#998">form F078-6196 · odds 9.0/3.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>20. <b>John Dixen(IRE)</b><br><span style="color:#998">Shane OCallaghan · P. J. Rothwell, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 2%</span> <span style="color:#7dd3a8;font-weight:bold">place 11%</span><br><span style="color:#998">form 00-60327F · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>21. <b>La Rocca Lass(IRE)</b><br><span style="color:#998">C. Stone-Walsh · Ian Patrick Donoghue, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 4%</span> <span style="color:#7dd3a8;font-weight:bold">place 20%</span><br><span style="color:#998">form 90000-05P · odds 15.0/4.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>22. <b>Toor Moon(IRE)</b><br><span style="color:#998">E. M. OSullivan · Ms M. Flynn, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 5%</span> <span style="color:#7dd3a8;font-weight:bold">place 23%</span><br><span style="color:#998">form 00U0P492 · odds 13.0/4.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>23. <b>Jonzac(FR)</b><br><span style="color:#998">Reserve · Gordon Elliott, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 23%</span> <span style="color:#7dd3a8;font-weight:bold">place 69%</span><br><span style="color:#998">form 0/P09P-P · odds 3.0/1.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Bumble Bee Bet(IRE)</b><br><span style="color:#998">Miss A. L. Fitzgibbon · Charles Byrnes, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 6%</span><br><span style="color:#998">form - · odds 51.0/13.5</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Tudorista(IRE)</b><br><span style="color:#998">C. M. Quirke · Edward F. Power, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 7%</span> <span style="color:#7dd3a8;font-weight:bold">place 29%</span><br><span style="color:#998">form P0523371 · odds 9.5/3.12</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Another Glendaars(IRE)</b><br><span style="color:#998">D. E. Mullins · W. R. Crawford, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 7%</span> <span style="color:#7dd3a8;font-weight:bold">place 30%</span><br><span style="color:#998">form 8567/646 · odds 9.5/3.12</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Comanche Moon(IRE)</b><br><span style="color:#998">P. Byrnes · Charles Byrnes, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 13%</span> <span style="color:#7dd3a8;font-weight:bold">place 49%</span><br><span style="color:#998">form 5P/479-023 · odds 5.0/2.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Yolandas Star(IRE)</b><br><span style="color:#998">Sarah Kavanagh · Edward F. Power, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 13%</span><br><span style="color:#998">form 0835 · odds 26.0/7.25</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>9. <b>Go Mike Go(IRE)</b><br><span style="color:#998">H. E. Sexton · Peter Mccreery, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 1%</span> <span style="color:#7dd3a8;font-weight:bold">place 6%</span><br><span style="color:#998">form U-0P4 · odds 51.0/13.5</span></div>
+</div>
+</div><div style="background:#1a1310;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #3a2a20">
+  <div style="font-size:11px;color:#998;margin-bottom:4px">Punchestown 15:27 · Yielding To Soft · 1m7f · E/W 4, top 2</div>
+  <div style="font-size:15px;font-weight:bold;margin-bottom:10px">MERRY CHRISTMAS FROM ALL AT MATCHBOOK I.N.H. FLAT</div>
+  <div style="background:#0f1a12;border:1px solid #2a4a34;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#7dd3a8;font-weight:bold">🏁 Projected order </span><span style="color:#998">(by win %, before the race)</span><br>
+  <b>1.</b> Airforce Marshal(IRE) (50%) &nbsp;·&nbsp; <b>2.</b> Native Deal (19%) &nbsp;·&nbsp; <b>3.</b> Quinlan(IRE) (11%) &nbsp;·&nbsp; <b>4.</b> Cappacurry Khan(IRE) (7%)
+</div>
+  <div style="background:#1f180f;border:1px dashed #4a3a20;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+  <span style="color:#ff9a2e;font-weight:bold">🧪 Form-adjusted order </span><span style="color:#998">(experimental — 70% market / 30% form, unvalidated)</span><br>
+  <b>1.</b> Airforce Marshal(IRE) &nbsp;·&nbsp; <b>2.</b> Native Deal &nbsp;·&nbsp; <b>3.</b> Quinlan(IRE) &nbsp;·&nbsp; <b>4.</b> Order Of The King(IRE)
+</div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>1. <b>Abel To Run(IRE)</b><br><span style="color:#998">Mr D. Doyle · Timothy Doyle, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 7%</span><br><span style="color:#998">form - · odds 29.0/8.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>2. <b>Airforce Marshal(IRE)</b><br><span style="color:#998">Mr J. Dunne · Gordon Elliott, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 50%</span> <span style="color:#7dd3a8;font-weight:bold">place 79%</span><br><span style="color:#998">form 4 · odds 1.73/1.18</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>3. <b>Cappacurry Khan(IRE)</b><br><span style="color:#998">Mr A. P. Ryan · L. Young, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 7%</span> <span style="color:#7dd3a8;font-weight:bold">place 18%</span><br><span style="color:#998">form - · odds 13.0/4.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>4. <b>Native Deal</b><br><span style="color:#998">Miss A. B. OConnor · Anthony McCann, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 19%</span> <span style="color:#7dd3a8;font-weight:bold">place 45%</span><br><span style="color:#998">form 5/64-2 · odds 4.5/1.88</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>5. <b>Order Of The King(IRE)</b><br><span style="color:#998">Mr E. Mahon · Aengus King, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 7%</span> <span style="color:#7dd3a8;font-weight:bold">place 17%</span><br><span style="color:#998">form 6 · odds 13.0/4.0</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>6. <b>Quinlan(IRE)</b><br><span style="color:#998">Mr L. P. Shanahan · Ross OSullivan, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 11%</span> <span style="color:#7dd3a8;font-weight:bold">place 27%</span><br><span style="color:#998">form U2 · odds 8.0/2.75</span></div>
+</div><div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid #3a2a20">
+  <div>8. <b>Moot Hall(FR)</b><br><span style="color:#998">Ms N. M. Bradley · Eoin Griffin, Ireland</span></div>
+  <div style="text-align:right"><span style="color:#ffeb3b;font-weight:bold">win 3%</span> <span style="color:#7dd3a8;font-weight:bold">place 8%</span><br><span style="color:#998">form 056 · odds 29.0/8.0</span></div>
+</div>
+</div>
 <div style="font-size:11px;color:#998;text-align:center;margin-top:20px;line-height:1.6">
   Official Rating, owner, sire, and dam weren't available for any race checked so far -- possibly a
   free-tier limit, possibly normal for early-season juvenile races. Market Consensus is real,
